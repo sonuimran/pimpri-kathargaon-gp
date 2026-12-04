@@ -463,6 +463,7 @@ function mc(m,k,st){const im=m.photo?`<img src="${esc(src(m.photo))}" alt="${esc
 function pub(){const P=sorted(DB.padadhikari),top=P.filter(x=>x.order<=2),rest=P.filter(x=>x.order>2);
  $("hp").innerHTML=top.map((r,i)=>card(r,i,0)).join("");
  $("pb").innerHTML=top.map((r,i)=>card(r,i,1)).join("");
+ document.querySelectorAll(".ccard").forEach(c=>{const n=c.querySelector(".ch b").textContent.trim(),cm=c.querySelector(".cm");const L=P.filter(m=>(Array.isArray(m.committees)?m.committees:[]).some(x=>x.trim()===n));cm.innerHTML="<small>सदस्य</small>"+(L.length?L.map(m=>`<span class="chp g">${esc(m.name)}</span>`).join(""):`<span class="soon2">माहिती लवकरच</span>`)});
  $("mem").innerHTML=rest.map((m,k)=>mc(m,k)).join("");
  const K=sorted(DB.karmchari);$("kar").innerHTML=K.length?K.map((m,k)=>mc(m,k,1)).join(""):`<div class="mcard soon"><p>माहिती लवकरच. (GP लॉगिनमधून भरता येईल)</p></div>`}
 function pull(){return call({op:"pull"}).then(r=>{if(r.ok&&r.data.padadhikari.length){DB=r.data}pub();if(ME)panel()}).catch(()=>pub())}
