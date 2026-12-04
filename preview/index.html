@@ -188,6 +188,30 @@ footer .fp{font-size:12.5px;line-height:1.6}
 .mem .av{font-weight:700}
 
 
+
+/* --- karyakarini card grid --- */
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.mgrid{grid-template-columns:repeat(4,1fr)}}
+.mcard{position:relative;background:#fff;border-radius:22px;padding:18px 10px 14px;text-align:center;box-shadow:0 5px 16px #2a2a7218;border-top:5px solid var(--sa);display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .2s ease,box-shadow .2s ease;animation:pop .45s ease both}
+.mcard.c1{border-top-color:var(--te)}.mcard.c2{border-top-color:var(--in)}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px #2a2a7226}
+.mcard b{font-size:14px;line-height:1.3}
+.mcard .ring2.big{padding:3px}.mcard .ring2 img,.mcard .ring2 .av{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #fff;display:grid;place-items:center;font-size:26px;font-weight:700;background:linear-gradient(135deg,#dcf7f1,#a9ebdc);color:#0b7f6e}
+.mcard .bdg{font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 12px;background:#fff1dc;color:#9a5200}
+.mcard.c1 .bdg{background:#dcf7f1;color:#0b7f6e}.mcard.c2 .bdg{background:#e6e4fa;color:var(--in)}
+.cbd{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.cbd i{font-style:normal;font-size:10.5px;border-radius:99px;padding:2px 8px;background:#f1eefb;color:var(--in);font-weight:600}
+.mcard.soon{grid-column:1/-1;flex-direction:row;justify-content:center;font-size:13px;color:var(--mut)}
+.cgrid{display:grid;gap:12px}@media(min-width:760px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+.ccard{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 5px 16px #2a2a7218;transition:transform .2s ease;animation:pop .45s ease both}
+.ccard:hover{transform:translateY(-3px)}
+.ccard .ch{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;background:linear-gradient(120deg,var(--sa),#ffb300)}
+.ccard.k1 .ch{background:linear-gradient(120deg,var(--te),#38c9ae)}.ccard.k2 .ch{background:linear-gradient(120deg,var(--in),#4a3fb5)}
+.ccard .ic{width:38px;height:38px;border-radius:12px;background:#ffffff30;display:grid;place-items:center;font-size:20px}
+.ccard .ch b{font-size:15.5px}.ccard p{padding:12px 16px 4px;font-size:13px;color:var(--mut);line-height:1.5}
+.ccard .cm{padding:6px 16px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ccard .cm small{font-weight:700;color:var(--in);font-size:11.5px}
+.soon2{font-size:11.5px;border-radius:99px;padding:3px 10px;background:#f1eefb;color:var(--mut)}
+.t.person.st{background:linear-gradient(120deg,#fff,#fff7ea);border-left-width:6px}
+
 /* --- e-vachanalay book covers --- */
 .bk2{display:flex;min-height:196px;border-radius:6px 16px 16px 6px;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;text-decoration:none;box-shadow:0 6px 18px #2a2a7230;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .bk2:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 26px #2a2a7242}
@@ -314,9 +338,9 @@ footer .fp{font-size:12.5px;line-height:1.6}
 
 <div class="sec" id="mandal"><div class="sec-h"><span class="bar"></span><h2>ग्रामपंचायत कार्यकारिणी</h2></div><p class="sec-sub">सरपंच, उपसरपंच, सदस्य व कर्मचारी.</p>
 <div class="persons" id="pb"></div><div id="hp" hidden></div>
-<h3 class="sub3">सदस्य</h3><div class="list" id="mem"></div>
-<h3 class="sub3">कर्मचारी</h3><div class="list" id="kar"></div>
-<h3 class="sub3">समित्या</h3><div class="list"><div class="card"><b>शाळा समिती</b><p>शाळेच्या कामावर देखरेख आणि निर्णय. सदस्य माहिती लवकरच.</p></div><div class="card"><b>तंटामुक्ती समिती</b><p>गावातील वाद गावातच सोडवण्यासाठी. सदस्य माहिती लवकरच.</p></div><div class="card"><b>कृषी समिती</b><p>शेती विकास आणि कृषी योजना. सदस्य माहिती लवकरच.</p></div></div>
+<h3 class="sub3">सदस्य</h3><div class="mgrid" id="mem"></div>
+<h3 class="sub3">कर्मचारी</h3><div class="mgrid" id="kar"></div>
+<h3 class="sub3">समित्या</h3><div class="cgrid"><div class="ccard k0"><div class="ch"><span class="ic">🏫</span><b>शाळा समिती</b></div><p>शाळेच्या कामावर देखरेख आणि निर्णय.</p><div class="cm"><small>सदस्य</small><span class="soon2">माहिती लवकरच</span></div></div><div class="ccard k1"><div class="ch"><span class="ic">🤝</span><b>तंटामुक्ती समिती</b></div><p>गावातील वाद गावातच सोडवण्यासाठी.</p><div class="cm"><small>सदस्य</small><span class="soon2">माहिती लवकरच</span></div></div><div class="ccard k2"><div class="ch"><span class="ic">🌾</span><b>कृषी समिती</b></div><p>शेती विकास आणि कृषी योजना.</p><div class="cm"><small>सदस्य</small><span class="soon2">माहिती लवकरच</span></div></div></div>
 </div>
 
 <div class="sec" id="upakram"><div class="sec-h"><span class="bar"></span><h2>उपक्रम व कार्यक्रम</h2></div><p class="sec-sub">ग्रामपंचायतमार्फत राबविले जाणारे उपक्रम.</p>
@@ -395,11 +419,12 @@ let DB={padadhikari:SEED,karmchari:[]},TOK=sessionStorage.getItem("kgt")||"",ME=
 const src=p=>!p?"":p.indexOf("data:")===0?p:PFX+(MAP[p]||p);
 const sorted=a=>a.slice().sort((x,y)=>(x.order||0)-(y.order||0));
 function card(r,i,st){const b=i%2?" b":"";const im=r.photo?`<img src="${esc(src(r.photo))}" alt="">`:`<div class="av">${esc((r.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`;return `<div class="t person${b} wide${st?" st":""}"><span class="pring">${im}</span><div><small>${esc(r.post)}</small><h3>${esc(r.name)}</h3>${r.desc?`<p>${esc(r.desc)}</p>`:""}</div></div>`}
+function mc(m,k,st){const im=m.photo?`<img src="${esc(src(m.photo))}" alt="${esc(m.name)}">`:`<div class="av">${esc((m.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`;const cm=(Array.isArray(m.committees)?m.committees:String(m.committees||"").split(",")).map(x=>x.trim()).filter(Boolean);return `<div class="mcard c${k%3}"><span class="ring2 big">${im}</span><b>${esc(m.name)}</b><span class="bdg">${esc(m.post)}${st&&m.dept?" · "+esc(m.dept):""}</span>${cm.length?`<div class="cbd">${cm.map(x=>`<i>${esc(x)}</i>`).join("")}</div>`:""}</div>`}
 function pub(){const P=sorted(DB.padadhikari),top=P.filter(x=>x.order<=2),rest=P.filter(x=>x.order>2);
  $("hp").innerHTML=top.map((r,i)=>card(r,i,0)).join("");
  $("pb").innerHTML=top.map((r,i)=>card(r,i,1)).join("");
- $("mem").innerHTML=rest.map(m=>`<div class="card mem"><span class="ring2">${m.photo?`<img src="${esc(src(m.photo))}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block">`:`<div class="av">${esc(m.name.replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`}</span><div><b>${esc(m.name)}</b><p>${esc(m.post)}</p></div></div>`).join("");
- const K=sorted(DB.karmchari);$("kar").innerHTML=K.length?K.map(m=>`<div class="card mem"><span class="ring2">${m.photo?`<img src="${esc(src(m.photo))}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:block">`:`<div class="av">${esc(m.name.replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`}</span><div><b>${esc(m.name)}</b><p>${esc(m.post)}${m.dept?" · "+esc(m.dept):""}</p></div></div>`).join(""):`<div class="card"><p>माहिती लवकरच. (GP लॉगिनमधून भरता येईल)</p></div>`}
+ $("mem").innerHTML=rest.map((m,k)=>mc(m,k)).join("");
+ const K=sorted(DB.karmchari);$("kar").innerHTML=K.length?K.map((m,k)=>mc(m,k,1)).join(""):`<div class="mcard soon"><p>माहिती लवकरच. (GP लॉगिनमधून भरता येईल)</p></div>`}
 function pull(){return call({op:"pull"}).then(r=>{if(r.ok&&r.data.padadhikari.length){DB=r.data}pub();if(ME)panel()}).catch(()=>pub())}
 const say=(t,ok)=>{const m=$("am");m.textContent=t||"";m.style.color=ok?"#0b7f6e":"#b3261e"};
 const inv=new URLSearchParams(location.search).get("invite");
