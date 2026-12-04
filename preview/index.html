@@ -126,6 +126,40 @@ footer .fp{font-size:12.5px;line-height:1.6}
 .wgal{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px;scroll-snap-type:x mandatory}.wgal img{height:150px;border-radius:12px;flex:none;scroll-snap-align:start}
 .up .ub{flex:1;min-width:0;position:relative;z-index:1}.up .ub b{display:-webkit-box}.up .ud{display:block;font-size:11.5px;font-weight:700;opacity:.92;margin-top:3px}.umt .ud2{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--g1,#2a2a72),var(--g2,#6a5ae0));border-radius:99px;padding:3px 12px;margin-bottom:10px}
 
+/* ---- officer dashboard ---- */
+#v-admin .back{margin-bottom:4px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;color:#fff;background:linear-gradient(120deg,#1b1a4f,#3b2fa0 62%,#ff8a00 170%);box-shadow:0 14px 30px #1b1a4f55;margin:6px 0 14px}
+.hero .hc1,.hero .hc2{position:absolute;border-radius:50%;background:#ffffff1c}.hero .hc1{width:150px;height:150px;right:-40px;top:-60px}.hero .hc2{width:90px;height:90px;right:60px;bottom:-50px}
+.hero small{display:inline-block;font-size:11.5px;font-weight:800;background:#ffffff2e;border-radius:99px;padding:3px 12px}
+.hero h2{font-size:22px;margin:10px 0 2px;color:#fff;position:relative}.hero p{margin:0;opacity:.92;font-size:13px;position:relative}
+.hout{position:absolute;right:14px;top:14px;border:1.5px solid #ffffff90;background:#ffffff22;color:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;z-index:1}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:700px){.dash{grid-template-columns:repeat(4,1fr)}}
+.dt{border:0;cursor:pointer;text-align:left;color:#fff;font:inherit;border-radius:22px;padding:16px 14px 14px;min-height:140px;position:relative;overflow:hidden;background:linear-gradient(140deg,var(--g1),var(--g2));box-shadow:0 10px 22px color-mix(in srgb,var(--g1) 38%,transparent);animation:dpop .5s both;animation-delay:calc(var(--i)*80ms);transition:transform .2s}
+.dt:hover{transform:translateY(-3px)}.dt:before{content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;background:#ffffff22}
+.dt .di{font-size:30px;display:block;position:relative}.dt .dn{font-size:36px;font-weight:800;display:block;line-height:1.1;margin-top:10px;position:relative}.dt .dl{font-size:13.5px;font-weight:700;position:relative}
+.dt .dg{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:800;background:#ffffff30;padding:3px 10px;border-radius:99px}
+@keyframes dpop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.sec2{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:auto;padding:14px 14px 150px;transform:translateX(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.sec2.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sec2>*{max-width:780px;margin-left:auto;margin-right:auto}
+.sh{display:flex;align-items:center;gap:12px;color:#fff;border-radius:20px;padding:12px 14px;background:linear-gradient(120deg,var(--g1,#2a2a72),var(--g2,#6a5ae0));box-shadow:0 10px 22px #1b1a4f33;margin-bottom:12px}
+.sh h3{flex:1;margin:0;font-size:18px;color:#fff}.sh #a-sc{font-weight:800;background:#ffffff30;border-radius:99px;padding:3px 12px;font-size:13px}
+#a-bk{width:38px;height:38px;border-radius:50%;border:0;background:#ffffff30;color:#fff;font-size:20px;cursor:pointer}
+#a-q{display:block;width:100%;margin:0 auto 12px;padding:12px 16px;border:1.5px solid #d6d3ee;border-radius:99px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.sec2 .list{display:grid;gap:10px}
+.rrow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 6px 16px #1f1f5a18;border-left:5px solid var(--g1,#2a2a72);animation:dpop .4s both;animation-delay:calc(var(--i,0)*35ms)}
+.rav{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1,#2a2a72),var(--g2,#6a5ae0));color:#fff;font-weight:800;font-size:20px}.rav img{width:100%;height:100%;object-fit:cover;display:block}
+.rtx{flex:1;min-width:0}.rtx b{display:block;font-size:14.5px;line-height:1.35}.rtx p{margin:4px 0 0;font-size:12px;color:var(--mut)}
+.ib{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#efecfb;font-size:16px;cursor:pointer}.ib.d{background:#fde8e6}
+.rrow.clk{cursor:pointer}
+#a-fab{display:none;position:fixed;right:18px;bottom:24px;z-index:210;width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff8a00,#ffb300);color:#fff;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 12px 26px #ff8a0066;animation:dpop .4s both}
+#a-fab.on{display:block}
+#a-nav{display:none}
+@media(max-width:699px){#a-fab{bottom:84px}#a-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:220;background:#fff;box-shadow:0 -6px 20px #1b1a4f30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#a-nav button{flex:1;border:0;background:none;font:inherit;font-size:10.5px;font-weight:700;color:#7a7799;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}#a-nav button i{font-style:normal;font-size:20px}#a-nav button.on{color:var(--sa)}}
+#w-form:not([hidden]){position:fixed;z-index:250;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,92vw);max-height:88vh;overflow:auto;margin:0!important;box-shadow:0 0 0 100vmax #14123daa,0 30px 60px #0006}
+@media(prefers-reduced-motion:reduce){.dt,.rrow,#a-fab{animation:none}.sec2{transition:none}}
+
 #v-admin{padding:18px 0}.wrap{max-width:780px;margin:0 auto;padding:18px 14px}.ph2{font-size:22px;margin:8px 2px 2px;color:var(--ind)}.sub{font-size:13px;color:var(--mut);margin:0 2px 10px}.back{display:inline-block;margin:4px 2px 0;font-size:13px;color:var(--in);text-decoration:none;font-weight:700}
 
 /* --- reveal on scroll --- */
@@ -526,9 +560,11 @@ footer .fp{font-size:12.5px;line-height:1.6}
 <p id="am" style="font-size:13px;font-weight:700;margin:6px 2px"></p>
 <form id="a-login" class="card"><label class="fl">भूमिका<select id="l-role"><option value="sarpanch">सरपंच</option><option value="gpo">ग्रामपंचायत अधिकारी</option></select></label><label class="fl">पासवर्ड<input id="l-pw" type="password" autocomplete="current-password" required></label><button class="ab p" type="submit">लॉगिन</button></form>
 <form id="a-inv" class="card" hidden><b>पासवर्ड सेट करा</b><label class="fl">नवीन पासवर्ड (किमान ८ अक्षरे)<input id="i-pw" type="password" autocomplete="new-password" required></label><label class="fl">पुन्हा टाका<input id="i-pw2" type="password" autocomplete="new-password" required></label><button class="ab p" type="submit">सेट करा</button></form>
-<div id="a-panel" hidden><div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="a-who"></b><button class="ab" id="a-out" type="button">बाहेर पडा</button></div>
-<div id="a-tabs" style="display:flex;gap:8px;margin:10px 0"><button class="ab" data-t="padadhikari" type="button">पदाधिकारी</button><button class="ab" data-t="karmchari" type="button">कर्मचारी</button><button class="ab" data-t="works" type="button">कामे</button><button class="ab" data-t="upakram" type="button">उपक्रम</button><button class="ab p" id="a-new" type="button" style="margin-left:auto">+ नवीन जोडा</button></div>
-<div id="a-list" class="list"></div>
+<div id="a-panel" hidden><div id="a-hero" class="hero"><span class="hc1"></span><span class="hc2"></span><small>पिंप्री काथरगाव ग्रामपंचायत</small><h2 id="a-hi"></h2><p id="a-who"></p><button class="hout" id="a-out" type="button">बाहेर पडा</button></div>
+<div id="a-dash" class="dash"></div>
+<div id="a-sec" class="sec2"><div class="sh" id="a-sh"><button id="a-bk" type="button" aria-label="मागे">&larr;</button><h3 id="a-st"></h3><span id="a-sc"></span></div><input id="a-q" type="search" placeholder="शोधा..." autocomplete="off"><div id="a-list" class="list"></div></div>
+<button id="a-fab" type="button" aria-label="नवीन जोडा">+</button><nav id="a-nav"></nav>
+<div id="a-tabs" hidden><button data-t="padadhikari" type="button"></button><button data-t="karmchari" type="button"></button><button data-t="works" type="button"></button><button data-t="upakram" type="button"></button><button id="a-new" type="button"></button></div>
 <form id="w-form" class="card" hidden style="margin-top:12px"><input type="hidden" id="w-id"><b id="w-hd">कामाची माहिती</b><label class="fl"><span id="w-tl">कामाचे नाव</span><input id="w-title" maxlength="140" required></label><label class="fl" id="w-scheme-w">योजना / अभियान (ऐच्छिक)<input id="w-scheme" maxlength="160" placeholder="उदा. १५ वा वित्त आयोग"></label><label class="fl" id="w-status-w">सध्याची स्थिती<select id="w-status"><option value="">निवडा</option><option>प्रस्तावित</option><option>चालू</option><option>पूर्ण</option></select></label><label class="fl" id="w-cost-w">खर्च (ऐच्छिक)<input id="w-cost" maxlength="40" placeholder="उदा. ₹५,००,०००"></label><label class="fl" id="w-date-w">दिनांक (ऐच्छिक)<input id="w-date" type="date"></label><label class="fl">क्रम (१ = सर्वात वर)<input id="w-order" type="number" min="1" max="99"></label><label class="fl">संपूर्ण माहिती<textarea id="w-desc" rows="6" maxlength="2000"></textarea></label><label class="fl">फोटो (जास्तीत जास्त ५, ऐच्छिक)<input id="w-photos" type="file" accept="image/*" multiple></label><div id="w-prev" class="wph"></div><div style="display:flex;gap:8px"><button class="ab p" type="submit">जतन करा</button><button class="ab" id="w-cancel" type="button">रद्द</button></div></form><form id="a-form" class="card" hidden style="margin-top:12px"><input type="hidden" id="f-id"><input type="hidden" id="f-cur"><label class="fl">नाव<input id="f-name" maxlength="80" required></label><label class="fl">पद<input id="f-post" maxlength="80" placeholder="उदा. सदस्य, लिपिक"></label><label class="fl" id="f-comm-w">समित्या (स्वल्पविरामाने वेगळ्या करा)<input id="f-comm" maxlength="120" placeholder="उदा. शाळा समिती, कृषी समिती"></label><label class="fl" id="f-dept-w">विभाग<input id="f-dept" maxlength="80"></label><label class="fl">क्रम (१ = सर्वात वर)<input id="f-order" type="number" min="1" max="99"></label><label class="fl">थोडक्यात माहिती (ऐच्छिक)<input id="f-desc" maxlength="200"></label><label class="fl">फोटो (ऐच्छिक)<input id="f-photo" type="file" accept="image/*"></label><img id="f-prev" alt="" hidden style="width:72px;height:84px;object-fit:cover;border-radius:12px;margin:6px 0"><div style="display:flex;gap:8px"><button class="ab p" type="submit">जतन करा</button><button class="ab" id="a-cancel" type="button">रद्द</button></div></form></div></div>
 
 
@@ -640,10 +676,32 @@ function pub(){renderWorks();renderUp();const P=sorted(DB.padadhikari),top=P.fil
 function pull(){return call({op:"pull"}).then(r=>{if(r.ok&&r.data.padadhikari.length){if(!Array.isArray(r.data.works))r.data.works=null;if(!Array.isArray(r.data.upakram))r.data.upakram=null;DB=r.data}pub();if(ME)panel()}).catch(()=>pub())}
 const say=(t,ok)=>{const m=$("am");m.textContent=t||"";m.style.color=ok?"#0b7f6e":"#b3261e"};
 const inv=new URLSearchParams(location.search).get("invite");
-function show(){const I=!!inv&&!ME;$("a-inv").hidden=!I;$("a-login").hidden=I||!!ME;$("a-panel").hidden=!ME}
-function panel(){{const rl=ME.role==="sarpanch"?"सरपंच":"ग्रामपंचायत अधिकारी";$("a-who").textContent=ME.name&&ME.name!==rl?rl+" · "+ME.name:rl}
- const L=sorted(LST());document.querySelectorAll("#a-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB));
- $("a-list").innerHTML=L.length?L.map(r=>ISX()?`<div class="card vcard"><b>${esc(r.name)}</b><p>${[r.date?esc(fd(r.date)):"",r.status?`<span class="sb s${ST.indexOf(r.status)}">${esc(r.status)}</span>`:"",esc(r.scheme||""),"क्रम "+dgt(r.order||0),r.cost?"खर्च "+esc(r.cost):"",Array.isArray(r.photos)&&r.photos.length?"फोटो "+dgt(r.photos.length):""].filter(Boolean).join(" · ")}</p><div style="display:flex;gap:8px;margin-top:8px"><button class="ab" data-e="${esc(r.id)}">बदला</button><button class="ab d" data-d="${esc(r.id)}">हटवा</button></div></div>`:`<div class="card vcard" data-v="${esc(r.id)}" tabindex="0" role="button"><b>${esc(r.name)}</b><p>${esc(r.post)}${r.dept?" · "+esc(r.dept):""} · क्रम ${r.order||0}</p><div style="display:flex;gap:8px;margin-top:8px"><button class="ab" data-e="${esc(r.id)}">बदला</button><button class="ab d" data-d="${esc(r.id)}">हटवा</button></div></div>`).join(""):`<div class="card"><p>अजून कोणी नाही. "नवीन जोडा" दाबा.</p></div>`}
+function show(){const h2=document.querySelector("#v-admin .ph2"),sb=document.querySelector("#v-admin .sub");if(h2)h2.hidden=!!ME;if(sb)sb.hidden=!!ME;const I=!!inv&&!ME;$("a-inv").hidden=!I;$("a-login").hidden=I||!!ME;$("a-panel").hidden=!ME}
+const SECS=[["padadhikari","पदाधिकारी","\u{1F3DB}\uFE0F","#2a2a72","#6a5ae0"],["karmchari","कर्मचारी","\u{1F9D1}\u200D\u{1F4BC}","#08846f","#38c9ae"],["works","कामे","\u{1F6E0}\uFE0F","#e67700","#ffb300"],["upakram","उपक्रम","\u{1F389}","#d11766","#ff6b9d"]];
+let SEC=false;
+const cnt=t=>(t==="works"?W():t==="upakram"?U():DB[t]).length;
+function go(t){SEC=!!t;if(t)TAB=t;$("a-form").hidden=true;$("w-form").hidden=true;$("a-q").value="";panel();if(t)$("a-sec").scrollTop=0}
+function panel(){const rl=ME.role==="sarpanch"?"सरपंच":"ग्रामपंचायत अधिकारी",nm=ME.name&&ME.name!==rl?ME.name:"";
+ $("a-hi").textContent="नमस्कार"+(nm?", "+nm:"")+" \u{1F44B}";$("a-who").textContent=rl+" · पिंप्री काथरगाव ग्रामपंचायत";
+ $("a-dash").innerHTML=SECS.map((s,i)=>`<button type="button" class="dt" data-go="${s[0]}" style="--g1:${s[3]};--g2:${s[4]};--i:${i}"><span class="di">${s[2]}</span><span class="dn">${dgt(cnt(s[0]))}</span><span class="dl">${s[1]}</span><span class="dg">उघडा &rarr;</span></button>`).join("");
+ $("a-nav").innerHTML=`<button type="button" data-go="" class="${SEC?"":"on"}"><i>\u{1F3E0}</i>मुख्य</button>`+SECS.map(s=>`<button type="button" data-go="${s[0]}" class="${SEC&&TAB===s[0]?"on":""}"><i>${s[2]}</i>${s[1]}</button>`).join("");
+ $("a-sec").classList.toggle("open",SEC);$("a-fab").classList.toggle("on",SEC);
+ const sc=SECS.find(s=>s[0]===TAB);$("a-sec").style.setProperty("--g1",sc[3]);$("a-sec").style.setProperty("--g2",sc[4]);$("a-st").textContent=sc[1];
+ document.querySelectorAll("#a-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB));
+ const q=($("a-q").value||"").trim().toLowerCase(),all=sorted(LST()),L=q?all.filter(r=>[r.name,r.title,r.post,r.dept,r.scheme,r.status].join(" ").toLowerCase().includes(q)):all;
+ $("a-sc").textContent=dgt(L.length)+(q?" / "+dgt(all.length):"");
+ const bt=r=>`<button class="ib" data-e="${esc(r.id)}" aria-label="बदला">\u270F\uFE0F</button><button class="ib d" data-d="${esc(r.id)}" aria-label="हटवा">\u{1F5D1}\uFE0F</button>`;
+ $("a-list").innerHTML=L.length?L.map((r,i)=>{
+  if(ISX()){const ph=Array.isArray(r.photos)&&r.photos[0],ix=ST.indexOf(r.status),ic=TAB==="works"?"\u{1F6E0}\uFE0F":"\u{1F389}";
+   const meta=[r.date?esc(fd(r.date)):"",esc(r.scheme||""),"क्रम "+dgt(r.order||0),r.cost?"खर्च "+esc(r.cost):"",Array.isArray(r.photos)&&r.photos.length?"\u{1F4F7} "+dgt(r.photos.length):""].filter(Boolean).join(" · ");
+   return `<div class="rrow" style="--i:${i}"><span class="rav">${ph?`<img src="${esc(src(ph))}" alt="">`:ic}</span><div class="rtx"><b>${esc(r.name)}</b><p>${ix>=0?`<span class="sb s${ix}">${ST[ix]}</span>`:""}${meta}</p></div>${bt(r)}</div>`}
+  const av=r.photo?`<img src="${esc(src(r.photo))}" alt="">`:esc((r.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0));
+  return `<div class="rrow clk vcard" data-v="${esc(r.id)}" style="--i:${i}" tabindex="0" role="button"><span class="rav">${av}</span><div class="rtx"><b>${esc(r.name)}</b><p>${esc(r.post||"")}${r.dept?" · "+esc(r.dept):""} · क्रम ${dgt(r.order||0)}</p></div>${bt(r)}</div>`}).join(""):`<div class="card"><p>${q?"काही सापडले नाही.":"अजून काहीही नाही. + दाबा."}</p></div>`}
+$("a-dash").onclick=e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)};
+$("a-nav").onclick=e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)};
+$("a-bk").onclick=()=>go("");
+$("a-fab").onclick=()=>$("a-new").click();
+$("a-q").oninput=()=>panel();
 function form(r){r=r||{};$("a-form").hidden=false;$("f-id").value=r.id||"";$("f-name").value=r.name||"";$("f-post").value=r.post||"";$("f-order").value=r.order||(LST().length+1);$("f-dept").value=r.dept||"";$("f-dept-w").hidden=TAB!=="karmchari";$("f-comm").value=(Array.isArray(r.committees)?r.committees.join(", "):(r.committees||""));$("f-desc").value=r.desc||"";$("f-photo").value="";$("f-cur").value=r.photo||"";$("f-prev").src=r.photo?src(r.photo):"";$("f-prev").hidden=!r.photo;$("a-form").scrollIntoView({behavior:"smooth"})}
 function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=220,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>42000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}d.length>44000?no():ok(d)};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)})}
 $("a-login").onsubmit=async e=>{e.preventDefault();say("");const r=await call({op:"login",role:$("l-role").value,password:$("l-pw").value}).catch(()=>({err:"net"}));if(!r.ok){say(r.err==="locked"?"खूप चुकीचे प्रयत्न. "+(r.minutes||15)+" मिनिटांनी पुन्हा करा.":r.err==="no_user"?"या भूमिकेचा पासवर्ड अजून सेट झालेला नाही (आमंत्रण लिंक वापरा).":r.err==="net"?"नेटवर्क समस्या.":"पासवर्ड चुकीचा."+(r.left!=null?" उरलेले प्रयत्न: "+r.left:""));return}
@@ -663,7 +721,7 @@ $("w-photos").onchange=async e=>{const fs=[...e.target.files];e.target.value="";
 $("w-prev").onclick=e=>{const i=e.target.dataset.x;if(i!=null){WPH.splice(+i,1);wprev()}};
 $("w-cancel").onclick=()=>{$("w-form").hidden=true};
 $("w-form").onsubmit=async e=>{e.preventDefault();const rec={id:$("w-id").value,title:$("w-title").value,scheme:$("w-scheme").value,status:$("w-status").value,cost:$("w-cost").value,date:$("w-date").value,order:+$("w-order").value||0,desc:$("w-desc").value,photos:WPH};const r=await call({op:"save",token:TOK,coll:TAB,rec});if(r.ok){say("जतन केले.",1);$("w-form").hidden=true;pull()}else if(r.err==="auth"){say("सत्र संपले. पुन्हा लॉगिन करा.");out()}else say("जतन झाले नाही: "+(r.err==="name_required"?"नाव आवश्यक आहे.":"पुन्हा प्रयत्न करा."))};
-function out(){call({op:"logout",token:TOK}).catch(()=>0);TOK="";ME=null;sessionStorage.removeItem("kgt");show()}
+function out(){SEC=false;call({op:"logout",token:TOK}).catch(()=>0);TOK="";ME=null;sessionStorage.removeItem("kgt");show()}
 $("a-out").onclick=out;
 pub();show();
 if(TOK)call({op:"whoami",token:TOK}).then(r=>{if(r.ok){ME={role:r.role,name:r.name};show();pull()}else{sessionStorage.removeItem("kgt");TOK=""}}).catch(()=>0);
