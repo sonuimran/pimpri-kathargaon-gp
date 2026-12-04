@@ -236,6 +236,23 @@ footer .fp{font-size:12.5px;line-height:1.6}
 @keyframes fshadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.8);opacity:.5}}
 @media(prefers-reduced-motion:reduce){.ccard,.ccard:after{animation:none!important}#mandal .ccard{transform:rotate(var(--t))!important}}
 
+/* --- person popup + admin form modal --- */
+.pm{position:fixed;inset:0;z-index:300;background:#14123dcc;display:grid;place-items:center;padding:16px;animation:fadein .2s ease both}
+.pm[hidden]{display:none}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.pmb{position:relative;background:#fff;border-radius:28px;max-width:380px;width:100%;max-height:90vh;overflow:auto;padding:30px 20px 22px;text-align:center;box-shadow:0 30px 60px #0006;animation:pop .3s ease both;border-top:6px solid var(--sa)}
+.pmx{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f1eefb;color:var(--in);font-size:15px;font-weight:700;cursor:pointer}
+.pmb h3{font-size:19px;margin:12px 0 6px;color:var(--ind)}
+.ring2.huge{padding:4px}.ring2.huge img,.ring2.huge .av{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;display:grid;place-items:center;font-size:44px;font-weight:700;background:linear-gradient(135deg,#dcf7f1,#a9ebdc);color:#0b7f6e}
+.pmb .bdg{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:4px 14px;background:#fff1dc;color:#9a5200}
+.pmd{font-size:13.5px;color:var(--mut);margin-top:12px;line-height:1.6}
+.pmh{font-size:12px;font-weight:700;color:var(--in);margin:14px 0 6px}
+.pma{margin-top:16px}
+.vcard{cursor:pointer;transition:transform .15s ease}.vcard:active{transform:scale(.99)}
+#mandal [data-pid]{cursor:pointer}
+#a-form:not([hidden]){position:fixed;z-index:250;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);max-height:88vh;overflow:auto;margin:0!important;box-shadow:0 0 0 100vmax #14123daa,0 30px 60px #0006}
+@media(prefers-reduced-motion:reduce){.pm,.pmb{animation:none}}
+
 /* --- e-vachanalay book covers --- */
 .bk2{position:relative}
 .bk2 .pcv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s ease;z-index:2;background:#fff}
@@ -458,8 +475,15 @@ const SEED=[["सौ. सुवर्णा गणेश टापरे","स�
 let DB={padadhikari:SEED,karmchari:[]},TOK=sessionStorage.getItem("kgt")||"",ME=null,TAB="padadhikari";
 const src=p=>!p?"":p.indexOf("data:")===0?p:PFX+(MAP[p]||p);
 const sorted=a=>a.slice().sort((x,y)=>(x.order||0)-(y.order||0));
-function card(r,i,st){const b=i%2?" b":"";const im=r.photo?`<img src="${esc(src(r.photo))}" alt="">`:`<div class="av">${esc((r.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`;return `<div class="t person${b} wide${st?" st":""}" style="--i:${i}"><span class="pring">${im}</span><div><small>${esc(r.post)}</small><h3>${esc(r.name)}</h3>${r.desc?`<p>${esc(r.desc)}</p>`:""}</div></div>`}
-function mc(m,k,st){const im=m.photo?`<img src="${esc(src(m.photo))}" alt="${esc(m.name)}">`:`<div class="av">${esc((m.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`;const cm=(Array.isArray(m.committees)?m.committees:String(m.committees||"").split(",")).map(x=>x.trim()).filter(Boolean);return `<div class="mcard c${k%3}" style="--i:${k}"><span class="ring2 big">${im}</span><b>${esc(m.name)}</b><span class="bdg">${esc(m.post)}${st&&m.dept?" · "+esc(m.dept):""}</span>${cm.length?`<div class="cbd">${cm.map(x=>`<i>${esc(x)}</i>`).join("")}</div>`:""}</div>`}
+function card(r,i,st){const b=i%2?" b":"";const im=r.photo?`<img src="${esc(src(r.photo))}" alt="">`:`<div class="av">${esc((r.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`;return `<div class="t person${b} wide${st?" st":""}" style="--i:${i}" data-pid="${esc(r.id)}" data-coll="padadhikari" tabindex="0" role="button"><span class="pring">${im}</span><div><small>${esc(r.post)}</small><h3>${esc(r.name)}</h3>${r.desc?`<p>${esc(r.desc)}</p>`:""}</div></div>`}
+function mc(m,k,st){const im=m.photo?`<img src="${esc(src(m.photo))}" alt="${esc(m.name)}">`:`<div class="av">${esc((m.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`;const cm=(Array.isArray(m.committees)?m.committees:String(m.committees||"").split(",")).map(x=>x.trim()).filter(Boolean);return `<div class="mcard c${k%3}" style="--i:${k}" data-pid="${esc(m.id)}" data-coll="${st?"karmchari":"padadhikari"}" tabindex="0" role="button"><span class="ring2 big">${im}</span><b>${esc(m.name)}</b><span class="bdg">${esc(m.post)}${st&&m.dept?" · "+esc(m.dept):""}</span>${cm.length?`<div class="cbd">${cm.map(x=>`<i>${esc(x)}</i>`).join("")}</div>`:""}</div>`}
+function pmOpen(r,adm){if(!r)return;let m=$("pm");if(!m){m=document.createElement("div");m.id="pm";m.className="pm";m.hidden=true;m.innerHTML='<div class="pmb" role="dialog" aria-modal="true"><button class="pmx" type="button" aria-label="बंद करा">✕</button><div id="pm-c"></div></div>';document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m||e.target.closest(".pmx"))pmClose()});addEventListener("keydown",e=>{if(e.key==="Escape")pmClose()})}
+ const im=r.photo?`<img src="${esc(src(r.photo))}" alt="${esc(r.name)}">`:`<div class="av">${esc((r.name||"?").replace(/^(श्री|सौ)\.\s*/,"").charAt(0))}</div>`;const cm=Array.isArray(r.committees)?r.committees:[];
+ $("pm-c").innerHTML=`<span class="ring2 huge">${im}</span><h3>${esc(r.name)}</h3><span class="bdg">${esc(r.post)}${r.dept?" · "+esc(r.dept):""}</span>${r.desc?`<p class="pmd">${esc(r.desc)}</p>`:""}${cm.length?`<div class="pmh">समित्या</div><div class="cbd">${cm.map(x=>`<i>${esc(x)}</i>`).join("")}</div>`:""}${adm?`<div class="pma"><button class="ab p" type="button" id="pm-e">बदला</button></div>`:""}`;
+ if(adm)$("pm-e").onclick=()=>{pmClose();form(r)};m.hidden=false;document.body.style.overflow="hidden";m.querySelector(".pmx").focus()}
+function pmClose(){const m=$("pm");if(m){m.hidden=true;document.body.style.overflow=""}}
+document.addEventListener("click",e=>{const c=e.target.closest("#mandal [data-pid]");if(!c)return;pmOpen(DB[c.dataset.coll].find(x=>x.id===c.dataset.pid))});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const c=e.target.closest&&e.target.closest("#mandal [data-pid]");if(c)c.click()});
 function pub(){const P=sorted(DB.padadhikari),top=P.filter(x=>x.order<=2),rest=P.filter(x=>x.order>2);
  $("hp").innerHTML=top.map((r,i)=>card(r,i,0)).join("");
  $("pb").innerHTML=top.map((r,i)=>card(r,i,1)).join("");
@@ -472,7 +496,7 @@ const inv=new URLSearchParams(location.search).get("invite");
 function show(){const I=!!inv&&!ME;$("a-inv").hidden=!I;$("a-login").hidden=I||!!ME;$("a-panel").hidden=!ME}
 function panel(){{const rl=ME.role==="sarpanch"?"सरपंच":"ग्रामपंचायत अधिकारी";$("a-who").textContent=ME.name&&ME.name!==rl?rl+" · "+ME.name:rl}
  const L=sorted(DB[TAB]);document.querySelectorAll("#a-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB));
- $("a-list").innerHTML=L.length?L.map(r=>`<div class="card"><b>${esc(r.name)}</b><p>${esc(r.post)}${r.dept?" · "+esc(r.dept):""} · क्रम ${r.order||0}</p><div style="display:flex;gap:8px;margin-top:8px"><button class="ab" data-e="${esc(r.id)}">बदला</button><button class="ab d" data-d="${esc(r.id)}">हटवा</button></div></div>`).join(""):`<div class="card"><p>अजून कोणी नाही. "नवीन जोडा" दाबा.</p></div>`}
+ $("a-list").innerHTML=L.length?L.map(r=>`<div class="card vcard" data-v="${esc(r.id)}" tabindex="0" role="button"><b>${esc(r.name)}</b><p>${esc(r.post)}${r.dept?" · "+esc(r.dept):""} · क्रम ${r.order||0}</p><div style="display:flex;gap:8px;margin-top:8px"><button class="ab" data-e="${esc(r.id)}">बदला</button><button class="ab d" data-d="${esc(r.id)}">हटवा</button></div></div>`).join(""):`<div class="card"><p>अजून कोणी नाही. "नवीन जोडा" दाबा.</p></div>`}
 function form(r){r=r||{};$("a-form").hidden=false;$("f-id").value=r.id||"";$("f-name").value=r.name||"";$("f-post").value=r.post||"";$("f-order").value=r.order||(DB[TAB].length+1);$("f-dept").value=r.dept||"";$("f-dept-w").hidden=TAB!=="karmchari";$("f-comm").value=(Array.isArray(r.committees)?r.committees.join(", "):(r.committees||""));$("f-desc").value=r.desc||"";$("f-photo").value="";$("f-cur").value=r.photo||"";$("f-prev").src=r.photo?src(r.photo):"";$("f-prev").hidden=!r.photo;$("a-form").scrollIntoView({behavior:"smooth"})}
 function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=220,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>42000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}d.length>44000?no():ok(d)};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)})}
 $("a-login").onsubmit=async e=>{e.preventDefault();say("");const r=await call({op:"login",role:$("l-role").value,password:$("l-pw").value}).catch(()=>({err:"net"}));if(!r.ok){say(r.err==="locked"?"खूप चुकीचे प्रयत्न. "+(r.minutes||15)+" मिनिटांनी पुन्हा करा.":r.err==="no_user"?"या भूमिकेचा पासवर्ड अजून सेट झालेला नाही (आमंत्रण लिंक वापरा).":r.err==="net"?"नेटवर्क समस्या.":"पासवर्ड चुकीचा."+(r.left!=null?" उरलेले प्रयत्न: "+r.left:""));return}
@@ -480,7 +504,7 @@ $("a-login").onsubmit=async e=>{e.preventDefault();say("");const r=await call({o
 $("a-inv").onsubmit=async e=>{e.preventDefault();const a=$("i-pw").value,b=$("i-pw2").value;if(a.length<8)return say("पासवर्ड किमान ८ अक्षरे हवा.");if(a!==b)return say("दोन्ही पासवर्ड जुळत नाहीत.");const r=await call({op:"invite",invite:inv,password:a}).catch(()=>({}));if(r.ok){say("पासवर्ड सेट झाला. आता लॉगिन करा.",1);history.replaceState(null,"",location.pathname+"#/admin");location.reload()}else say(r.err==="invite_used_or_expired"?"ही लिंक वापरली गेली आहे किंवा संपली आहे.":"लिंक चुकीची आहे.")};
 $("a-tabs").onclick=e=>{const t=e.target.dataset.t;if(t){TAB=t;$("a-form").hidden=true;panel()}};
 $("a-new").onclick=()=>form();
-$("a-list").onclick=async e=>{const d=e.target.dataset;if(d.e)form(DB[TAB].find(x=>x.id===d.e));if(d.d){const r=DB[TAB].find(x=>x.id===d.d);if(!confirm(r.name+" यांना हटवायचे? (हे लगेच साइटवरून दिसणार नाहीत)"))return;const x=await call({op:"del",token:TOK,coll:TAB,id:d.d});say(x.ok?"हटवले.":"सत्र संपले. पुन्हा लॉगिन करा.",x.ok);if(x.ok)pull();else out()}};
+$("a-list").onclick=async e=>{const d=e.target.dataset;if(!d.e&&!d.d){const v=e.target.closest("[data-v]");if(v)pmOpen(DB[TAB].find(x=>x.id===v.dataset.v),true);return}if(d.e)form(DB[TAB].find(x=>x.id===d.e));if(d.d){const r=DB[TAB].find(x=>x.id===d.d);if(!confirm(r.name+" यांना हटवायचे? (हे लगेच साइटवरून दिसणार नाहीत)"))return;const x=await call({op:"del",token:TOK,coll:TAB,id:d.d});say(x.ok?"हटवले.":"सत्र संपले. पुन्हा लॉगिन करा.",x.ok);if(x.ok)pull();else out()}};
 $("f-photo").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=await shrink(f);$("f-cur").value=d;$("f-prev").src=d;$("f-prev").hidden=false}catch(x){say("फोटो लहान करता आला नाही. दुसरा फोटो निवडा.");e.target.value=""}};
 $("a-form").onsubmit=async e=>{e.preventDefault();const rec={id:$("f-id").value,name:$("f-name").value,post:$("f-post").value,order:+$("f-order").value||0,dept:$("f-dept").value,committees:$("f-comm").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,4),desc:$("f-desc").value,photo:$("f-cur").value};const r=await call({op:"save",token:TOK,coll:TAB,rec});if(r.ok){say("जतन केले.",1);$("a-form").hidden=true;pull()}else if(r.err==="auth"){say("सत्र संपले. पुन्हा लॉगिन करा.");out()}else say("जतन झाले नाही: "+(r.err==="name_required"?"नाव आवश्यक आहे.":"पुन्हा प्रयत्न करा."))};
 $("a-cancel").onclick=()=>{$("a-form").hidden=true};
