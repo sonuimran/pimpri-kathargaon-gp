@@ -128,10 +128,10 @@ footer .fp{font-size:12.5px;line-height:1.6}
 
 /* ---- officer dashboard ---- */
 #v-admin .back{margin-bottom:4px}
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;color:#fff;background:linear-gradient(120deg,#1b1a4f,#3b2fa0 62%,#ff8a00 170%);box-shadow:0 14px 30px #1b1a4f55;margin:6px 0 14px}
-.hero .hc1,.hero .hc2{position:absolute;border-radius:50%;background:#ffffff1c}.hero .hc1{width:150px;height:150px;right:-40px;top:-60px}.hero .hc2{width:90px;height:90px;right:60px;bottom:-50px}
-.hero small{display:inline-block;font-size:11.5px;font-weight:800;background:#ffffff2e;border-radius:99px;padding:3px 12px}
-.hero h2{font-size:22px;margin:10px 0 2px;color:#fff;position:relative}.hero p{margin:0;opacity:.92;font-size:13px;position:relative}
+.ahero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;color:#fff;background:linear-gradient(120deg,#1b1a4f,#3b2fa0 62%,#ff8a00 170%);box-shadow:0 14px 30px #1b1a4f55;margin:6px 0 14px}
+.ahero .hc1,.ahero .hc2{position:absolute;border-radius:50%;background:#ffffff1c}.ahero .hc1{width:150px;height:150px;right:-40px;top:-60px}.ahero .hc2{width:90px;height:90px;right:60px;bottom:-50px}
+.ahero small{display:inline-block;font-size:11.5px;font-weight:800;background:#ffffff2e;border-radius:99px;padding:3px 12px}
+.ahero h2{font-size:22px;margin:10px 0 2px;color:#fff;position:relative}.ahero p{margin:0;opacity:.92;font-size:13px;position:relative}
 .hout{position:absolute;right:14px;top:14px;border:1.5px solid #ffffff90;background:#ffffff22;color:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;z-index:1}
 .dash{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:700px){.dash{grid-template-columns:repeat(4,1fr)}}
 .dt{border:0;cursor:pointer;text-align:left;color:#fff;font:inherit;border-radius:22px;padding:16px 14px 14px;min-height:140px;position:relative;overflow:hidden;background:linear-gradient(140deg,var(--g1),var(--g2));box-shadow:0 10px 22px color-mix(in srgb,var(--g1) 38%,transparent);animation:dpop .5s both;animation-delay:calc(var(--i)*80ms);transition:transform .2s}
@@ -560,7 +560,7 @@ footer .fp{font-size:12.5px;line-height:1.6}
 <p id="am" style="font-size:13px;font-weight:700;margin:6px 2px"></p>
 <form id="a-login" class="card"><label class="fl">भूमिका<select id="l-role"><option value="sarpanch">सरपंच</option><option value="gpo">ग्रामपंचायत अधिकारी</option></select></label><label class="fl">पासवर्ड<input id="l-pw" type="password" autocomplete="current-password" required></label><button class="ab p" type="submit">लॉगिन</button></form>
 <form id="a-inv" class="card" hidden><b>पासवर्ड सेट करा</b><label class="fl">नवीन पासवर्ड (किमान ८ अक्षरे)<input id="i-pw" type="password" autocomplete="new-password" required></label><label class="fl">पुन्हा टाका<input id="i-pw2" type="password" autocomplete="new-password" required></label><button class="ab p" type="submit">सेट करा</button></form>
-<div id="a-panel" hidden><div id="a-hero" class="hero"><span class="hc1"></span><span class="hc2"></span><small>पिंप्री काथरगाव ग्रामपंचायत</small><h2 id="a-hi"></h2><p id="a-who"></p><button class="hout" id="a-out" type="button">बाहेर पडा</button></div>
+<div id="a-panel" hidden><div id="a-hero" class="ahero"><span class="hc1"></span><span class="hc2"></span><small>पिंप्री काथरगाव ग्रामपंचायत</small><h2 id="a-hi"></h2><p id="a-who"></p><button class="hout" id="a-out" type="button">बाहेर पडा</button></div>
 <div id="a-dash" class="dash"></div>
 <div id="a-sec" class="sec2"><div class="sh" id="a-sh"><button id="a-bk" type="button" aria-label="मागे">&larr;</button><h3 id="a-st"></h3><span id="a-sc"></span></div><input id="a-q" type="search" placeholder="शोधा..." autocomplete="off"><div id="a-list" class="list"></div></div>
 <button id="a-fab" type="button" aria-label="नवीन जोडा">+</button><nav id="a-nav"></nav>
