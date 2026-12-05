@@ -88,18 +88,18 @@ function viewer(html,title){var o=$("n8ov");if(o)o.remove();o=document.createEle
 
 /* ---- Jama nondvahi (SAMPLE): only receipts, GPO confirms ---- */
 var JL=null;
-var JS={p:["⏳ प्रलंबित (अजून निर्णय नाही)","#a65f00"],a:["✓ मंजूर (Approved)","#0b7f6e"],u:["✗ अमंजूर (Unapproved)","#b3261e"]};
+var JS={p:["⏳ प्रलंबित (अजून निर्णय नाही)","#a65f00"],a:["✓ मंजूर (Approved)","#0b7f6e"],u:["✗ नामंजूर (Unapproved)","#b3261e"]};
 function jlInit(){if(JL)return;JL=[];var d=0;
  REC.forEach(function(r){["general","pani"].forEach(function(f){var F=FUNDS[f],t=calc(r),mg=MAG[r.sr]||{},tot=0;F.heads.forEach(function(h){tot+=(t[h[0]]||0)+(mg[h[0]]||0)});if(tot>0)JL.push({no:"KGPK/N10/SAMPLE/"+F.pre+("000"+r.sr).slice(-4),kind:"कर (नमुना १०)",head:f==="general"?"घरपट्टी/दिवा/आरोग्य":"पाणीपट्टी",who:r.malik,amt:tot,day:1+(d++%3),st:"p"})})});
  G7.forEach(function(g){JL.push({no:"KGPK/N7/SAMPLE/"+("000"+g.sr).slice(-4),kind:"सामान्य (नमुना ७)",head:g.head,who:g.who,amt:g.amt,day:2,st:"p"})});
  JL[0].st="a";JL[1].st="a";JL[3].st="u"}
 function jlView(){jlInit();var by=function(k){return JL.filter(function(x){return x.st===k})},A=by("a"),sum=function(a){return a.reduce(function(m,x){return m+x.amt},0)};
  var heads={};A.forEach(function(x){heads[x.head]=(heads[x.head]||0)+x.amt});
- op('<h4>जमा नोंदवही (SAMPLE)</h4><div class="hint">फक्त जमा. खर्च नाही. ग्रामपंचायत अधिकारी प्रत्येक नोंद मंजूर किंवा अमंजूर करतो. फक्त मंजूर नोंदी अंतिम एकूण जमा मध्ये धरल्या जातात.</div><div class="smp">नमुना (SAMPLE) नोंदी, काल्पनिक. स्थिती फक्त या पाहणीपुरती आहे, साठवली जात नाही.</div>'
- +'<div class="row"><b>अंतिम (मंजूर) एकूण जमा: ₹'+dev(sum(A))+'</b><small>मंजूर '+dev(A.length)+' · अमंजूर '+dev(by("u").length)+' · प्रलंबित '+dev(by("p").length)+'</small>'
+ op('<h4>जमा नोंदवही (SAMPLE)</h4><div class="hint">फक्त जमा. खर्च नाही. ग्रामपंचायत अधिकारी प्रत्येक नोंद मंजूर किंवा नामंजूर करतो. फक्त मंजूर नोंदी अंतिम एकूण जमा मध्ये धरल्या जातात.</div><div class="smp">नमुना (SAMPLE) नोंदी, काल्पनिक. स्थिती फक्त या पाहणीपुरती आहे, साठवली जात नाही.</div>'
+ +'<div class="row"><b>अंतिम (मंजूर) एकूण जमा: ₹'+dev(sum(A))+'</b><small>मंजूर '+dev(A.length)+' · नामंजूर '+dev(by("u").length)+' · प्रलंबित '+dev(by("p").length)+'</small>'
  +Object.keys(heads).map(function(k){return '<small style="margin:1px 0">'+esc(k)+' : ₹'+dev(heads[k])+'</small>'}).join("")+'</div>'
  +JL.map(function(x,i){var b=function(to,t,o){return '<button class="bt'+(o?' o':'')+'" type="button" data-jl="'+i+'" data-to="'+to+'">'+t+'</button>'};
-  var acts=x.st==="p"?b("a","✓ मंजूर करा")+b("u","✗ अमंजूर करा",1):x.st==="a"?b("u","✗ अमंजूर करा",1):b("a","✓ मंजूर करा")+b("p","परत प्रलंबित",1);
+  var acts=x.st==="p"?b("a","✓ मंजूर करा")+b("u","✗ नामंजूर करा",1):x.st==="a"?b("u","✗ नामंजूर करा",1):b("a","✓ मंजूर करा")+b("p","परत प्रलंबित",1);
   return '<div class="row"><b>'+esc(x.kind)+' · ₹'+dev(x.amt)+'</b><small>'+esc(x.head)+' · '+esc(x.who)+' · दि. '+dev(("0"+x.day).slice(-2))+'/१२/२०२६<br>'+esc(x.no)+'</small><div style="font-weight:700;font-size:13px;color:'+JS[x.st][1]+';margin-bottom:8px">'+JS[x.st][0]+'</div><div class="acts">'+acts+'</div></div>'}).join("")
  +'<button class="bt o full" type="button" id="jlb">← मागे</button>');
  [].forEach.call(document.querySelectorAll("#n8m [data-jl]"),function(b){b.onclick=function(){JL[+b.dataset.jl].st=b.dataset.to;jlView()}});$("jlb").onclick=list}
