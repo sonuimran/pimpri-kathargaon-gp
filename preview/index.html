@@ -166,6 +166,8 @@ footer .fp{font-size:12.5px;line-height:1.6}
 @keyframes addp{0%,100%{box-shadow:0 10px 22px #ff8a0055}50%{box-shadow:0 10px 30px #ff8a0099}}
 @media(prefers-reduced-motion:reduce){.addbar{animation:none}}
 
+.sec2>.addbar{margin:0 auto 12px;width:100%;max-width:780px;box-sizing:border-box}
+
 #v-admin{padding:18px 0}.wrap{max-width:780px;margin:0 auto;padding:18px 14px}.ph2{font-size:22px;margin:8px 2px 2px;color:var(--ind)}.sub{font-size:13px;color:var(--mut);margin:0 2px 10px}.back{display:inline-block;margin:4px 2px 0;font-size:13px;color:var(--in);text-decoration:none;font-weight:700}
 
 /* --- reveal on scroll --- */
@@ -634,5 +636,5 @@ function cl(){m.hidden=true;document.body.style.overflow=""}
 document.addEventListener("click",function(e){var b=e.target.closest(".pt");if(b)op(b.dataset.g,+b.dataset.i)});
 var els=document.querySelectorAll(".pt");if("IntersectionObserver"in window){var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -40px 0px"});els.forEach(function(x){io.observe(x)})}else els.forEach(function(x){x.classList.add("in")})})();
 </script>
-<script src="admin.js?v=7"></script>
+<script src="admin.js?v=8"></script>
 </body></html>
