@@ -52,7 +52,7 @@ let SEC=false;
 let SAMV=null;
 const SEEDS=[{id:"s1",name:"शाळा समिती",desc:"शाळेच्या कामावर देखरेख आणि निर्णय.",order:1},{id:"s2",name:"तंटामुक्ती समिती",desc:"गावातील वाद गावातच सोडवण्यासाठी.",order:2},{id:"s3",name:"कृषी समिती",desc:"शेती विकास आणि कृषी योजना.",order:3}];
 const SM=()=>sorted(DB.samiti||SEEDS),SMEM=id=>sorted((DB.samitisadasya||[]).filter(m=>m.sid===id)),CO=()=>TAB==="samiti"&&SAMV?"samitisadasya":TAB;
-const cnt=t=>(t==="samiti"?SM().length:t==="works"?W():t==="upakram"?U():DB[t]).length;
+const cnt=t=>(t==="samiti"?SM():t==="works"?W():t==="upakram"?U():DB[t]).length;
 function go(t){SEC=!!t;if(t)TAB=t;SAMV=null;$("s-form").hidden=true;$("a-form").hidden=true;$("w-form").hidden=true;$("a-q").value="";panel();if(t)$("a-sec").scrollTop=0}
 function panel(){const rl=ME.role==="sarpanch"?"सरपंच":"ग्रामपंचायत अधिकारी",nm=ME.name&&ME.name!==rl?ME.name:"";
  $("a-hi").textContent="नमस्कार"+(nm?", "+nm:"")+" \u{1F44B}";$("a-who").textContent=rl+" · पिंप्री काथरगाव ग्रामपंचायत";
