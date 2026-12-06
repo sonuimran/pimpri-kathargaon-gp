@@ -152,7 +152,7 @@ function showLinked(m,a,r){$("dk-linkbox").innerHTML='<div class="row" style="bo
  +'<button class="bt o" id="dk-pv">दाखला पूर्वावलोकन पहा</button>'
  +'<label>नमुना ७ पावती क्र. (दाखला शुल्क)</label><input id="dk-pv7" placeholder="उदा. N7-2026-0043" value="'+esc(a.pavti||"")+'">'
  +'<label>स्वाक्षरी पद्धत निवडा</label><div class="sig">'
- +'<label><input type="radio" name="dksg" value="dsc"><span><b>डिजिटल स्वाक्षरी (DSC)</b><br><small class="hint">दाखला PDF डाउनलोड करा → आपल्या DSC टूलमध्ये स्वाक्षरी करा → स्वाक्षरित PDF येथे अपलोड करा</small></span></label>'
+ +'<label><input type="radio" name="dksg" value="dsc"><span><b>डिजिटल स्वाक्षरी (DSC)</b><br><small class="hint">दाखला PDF डाउनलोड करा → eMudhra / ProxKey DSC टूलमध्ये स्वाक्षरी करा → स्वाक्षरित PDF येथे अपलोड करा</small></span></label>'
  +'<label><input type="radio" name="dksg" value="hand"><span><b>प्रिंट + हस्ताक्षर</b><br><small class="hint">दाखला प्रिंट करा, सही-शिक्का करा, स्कॅन/फोटो येथे अपलोड करा</small></span></label>'
  +'<label><input type="radio" name="dksg" value="digital"><span><b>डिजिटल मंजुरी</b><br><small class="hint">सहीशिवाय ऑनलाइन मंजुरी — दाखल्यावर "डिजिटल स्वरूपात मंजूर" अशी नोंद येईल</small></span></label></div>'
  +'<div id="dk-up"></div>'
@@ -197,12 +197,14 @@ function fab(){var pan=$("a-panel");if(!pan||pan.hidden||!TK()){var x=$("dkhfab"
 setInterval(fab,800);
 
 /* ---- QR verify landing (?v=KGPK/DKH/...) ---- */
+function maskName(nm){return String(nm||"").split(/\s+/).map(function(w){var ch=Array.from(w),n=0,i=0;while(i<ch.length&&n<2){i++;if(!/[\u0900-\u0903\u093C-\u094D\u0962\u0963]/.test(ch[i-1]))n++}return ch.slice(0,i).join("")+"***"}).join(" ")}
 function landing(){var v=new URLSearchParams(location.search).get("v");
  if(!v||!/^KGPK\/DKH\//.test(v))return;
  var a=DARJ.filter(function(x){return x.certNo===v})[0];
  var d=document.createElement("div");d.id="dkhv";
  d.style.cssText="position:fixed;inset:0;z-index:9700;background:#f7f5fd;display:flex;align-items:center;justify-content:center;padding:18px";
- if(a&&a.status==="approved"){d.innerHTML='<div style="background:#fff;border-radius:18px;padding:22px;max-width:420px;text-align:center;box-shadow:0 8px 30px #2a2a7226"><div style="font-size:44px">✅</div><h3 style="margin:8px 0;color:#0b6e4f">हा दाखला खरा आहे</h3><p style="font-size:14px;line-height:1.6">दाखला क्र. <b>'+esc(v)+'</b><br>'+esc(a.service)+' — '+esc(a.name)+'<br>मंजुरी दिनांक: '+esc(dlong(a.ts))+'<br>'+esc(GPN)+'</p><button type="button" id="dkhvx" style="border:0;border-radius:12px;padding:10px 18px;background:#2a2a72;color:#fff;font:700 14px inherit;cursor:pointer">बंद करा</button></div>'}
+ if(a&&a.status==="approved"){var row=function(l,x){return '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed #e3def5;font-size:14px"><span style="color:#6b6b85">'+l+'</span><b style="text-align:right">'+x+'</b></div>'};
+  d.innerHTML='<div style="background:#fff;border-radius:18px;padding:20px 22px;max-width:420px;text-align:left;box-shadow:0 8px 30px #2a2a7226"><div style="text-align:center"><div style="font-size:38px">✅</div><h3 style="margin:6px 0 2px;color:#0b6e4f">दाखला पडताळणी</h3><div style="font-size:12px;color:#0b6e4f;margin-bottom:8px">ही नोंद ग्रामपंचायत कार्यालयात नोंदवलेली आहे</div></div>'+row("दाखला",esc(a.service))+row("नाव",esc(maskName(a.name)))+row("दाखला क्र.",esc(v))+row("अर्ज क्र.",esc(a.no))+row("मंजुरी दिनांक",esc(dlong(a.ts)))+'<div style="text-align:center;font-size:12px;color:#6b6b85;margin-top:10px">'+esc(GPN)+'</div><div style="text-align:center;margin-top:10px"><button type="button" id="dkhvx" style="border:0;border-radius:12px;padding:10px 18px;background:#2a2a72;color:#fff;font:700 14px inherit;cursor:pointer">बंद करा</button></div></div>'}
  else{d.innerHTML='<div style="background:#fff;border-radius:18px;padding:22px;max-width:420px;text-align:center;box-shadow:0 8px 30px #2a2a7226"><div style="font-size:44px">⚠️</div><h3 style="margin:8px 0">नोंद सापडली नाही</h3><p style="font-size:14px;line-height:1.6">क्रमांक <b>'+esc(v)+'</b> सापडला नाही. (PREVIEW टप्प्यात फक्त नमुना नोंदी दिसतात.)</p><button type="button" id="dkhvx" style="border:0;border-radius:12px;padding:10px 18px;background:#2a2a72;color:#fff;font:700 14px inherit;cursor:pointer">बंद करा</button></div>'}
  document.body.appendChild(d);$("dkhvx").onclick=function(){d.remove()}}
 var st2=document.createElement("style");st2.textContent=MC;document.head.appendChild(st2);
