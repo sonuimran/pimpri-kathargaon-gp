@@ -39,7 +39,7 @@ function lookup(){
   var brk=(r.breakdown||[]).map(function(b){return '<tr><td>'+esc(b.head)+'</td><td>'+rs(b.magil)+'</td><td>'+rs(b.chalu)+'</td></tr>'}).join("");
   var lp=r.last_payment?'<div class="hint" style="margin-top:6px">शेवटची जमा: '+esc(r.last_payment.date||"—")+' — '+rs(r.last_payment.amount)+'</div>':"";
   out.innerHTML='<div class="n9card">'
-   +'<div class="n9h"><span>मालमत्ता क्र. <b>'+esc(r.malmatta_no)+'</b></span><span class="n9own">'+esc(maskName(r.owner))+'</span></div>'
+   +'<div class="n9h"><span>मालमत्ता क्र. <b>'+esc(r.malmatta_no)+'</b></span><span class="n9own">'+esc(r.owner||"—")+'</span></div>'
    +'<table class="n9t"><tr><th>कर शीर्षक</th><th>मागील</th><th>चालू</th></tr>'+brk+'</table>'
    +'<div class="n9sum">'
    +'<div><small>एकूण मागणी</small><b>'+rs(r.nivval_dey)+'</b></div>'
