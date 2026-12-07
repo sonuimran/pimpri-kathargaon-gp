@@ -108,7 +108,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 <div class="grid" style="margin-top:10px"><div><label>Google Maps embed लिंक (नकाशा)</label><input id="mapurl" placeholder="https://www.google.com/maps/embed?pb=..."></div><div><label>UPI आयडी (कर भरणा)</label><input id="upi" placeholder="gp@upi"></div></div></div>
 <div class="card"><h3>५ब. मुख्यमंत्री समृद्ध पंचायतराज अभियान: या GP चे स्थानिक अपडेट</h3><label>(सर्व GP मध्ये अभियानाची सामान्य माहिती आपोआप येते. येथे फक्त या गावाची माहिती लिहा)</label><textarea id="abhupd"></textarea></div>
 <div class="card"><h3>६. शैली व थीम</h3><div class="grid"><div><label>शैली (प्रत्येक GP साठी वेगळी)</label><select id="sty"><option value="0">आपोआप (GP नुसार वेगळी)</option><option value="1">१ परंपरा</option><option value="2">२ आधुनिक</option><option value="3">३ राजेशाही</option><option value="4">४ हरित</option><option value="5">५ सूर्योदय</option><option value="6">६ सागर</option></select></div><div><label>थीम रंग</label><select id="color"></select></div><div><label>मुख्य शीर्षक (रिकामे ठेवल्यास शैलीनुसार)</label><input id="headline" placeholder="उदा. स्वागत आहे, आपल्या गावात"></div><div><label>घोषवाक्य</label><input id="tagline" placeholder="उदा. सेवा · पारदर्शकता · विकास"></div><div><label>बॅनर शैली</label><select id="bstyle"><option value="solid">साधा रंग</option><option value="grad">ग्रेडियंट</option><option value="tri">तिरंगा पट्टी</option></select></div></div></div>
-<button class="btn" onclick="make()">⚡ पोर्टल बनवा</button> <button class="btn alt" onclick="fillSample()">नमुना माहिती भरा</button>
+<button class="btn" onclick="make()">⚡ पोर्टल बनवा / अपडेट करा</button> <button class="btn alt" onclick="fillSample()">नमुना माहिती भरा</button>
 <span class="timer" id="tm"></span>
 </div>
 <div id="v2" style="display:none"><div class="card"><table id="list"></table></div></div>
@@ -163,10 +163,17 @@ const v={name:"नमुना",taluka:"बुलढाणा",district:"बु�
 function make(){const name=$("name").value.trim().replace(/^ग्रामपंचायत\s+/,"");if(!name){alert("ग्रामपंचायतीचे नाव लिहा");return}
  const d={};["name","taluka","district","lgd","est","wards","shg","dps","dzp","sty","headline","tagline","abhupd","mapurl","upi","bstyle","fc_t","fc_u","own","oth","aw","awb","awg","taxd","nal","pp","mil","male","female","pop","area","hh","sarpanch","upsarpanch","gpo","members","staff","phone","email","addr","about","color"].forEach(k=>d[k]=$(k).value);
  d.lists=readLists();d.amen=[...document.querySelectorAll("#amenchk input:checked")].map(i=>i.value);d.secs=[...document.querySelectorAll("#secs input:checked")].map(i=>i.value);d.made=new Date().toISOString();
- const s=store();d.slug=slug(name);s[d.slug]=d;save(s);
+ const s=store();d.slug=EDIT||slug(name);if(EDIT&&s[EDIT]&&s[EDIT].made)d.made=s[EDIT].made;s[d.slug]=d;EDIT=null;save(s);
  $("tm").textContent=" ✔ तयार! ("+Math.max(1,Math.round((Date.now()-t0)/1000))+" सेकंदात)";
  $("gen").style.display="flex";setTimeout(()=>{$("gen").style.display="none";show(d.slug)},900)}
-function renderList(){const s=store(),k=Object.keys(s);$("list").innerHTML="<tr><th>GP</th><th>तालुका</th><th>लिंक</th><th></th></tr>"+(k.length?k.map(x=>`<tr><td>${esc(s[x].name)}</td><td>${esc(s[x].taluka)}</td><td>#gp=${esc(x)}</td><td><button class="btn" style="padding:6px 12px;font-size:14px" onclick="show('${x}')">उघडा</button> <button class="btn alt" style="padding:6px 12px;font-size:14px" onclick="del('${x}')">काढा</button></td></tr>`).join(""):"<tr><td colspan=4>अजून पोर्टल नाही</td></tr>")}
+function renderList(){const s=store(),k=Object.keys(s);$("list").innerHTML="<tr><th>GP</th><th>तालुका</th><th>लिंक</th><th></th></tr>"+(k.length?k.map(x=>`<tr><td>${esc(s[x].name)}</td><td>${esc(s[x].taluka)}</td><td>#gp=${esc(x)}</td><td><button class="btn" style="padding:6px 12px;font-size:14px" onclick="show('${x}')">उघडा</button> <button class="btn" style="padding:6px 12px;font-size:14px;background:#1565c0" onclick="editGP('${x}')">संपादन</button> <button class="btn alt" style="padding:6px 12px;font-size:14px" onclick="del('${x}')">काढा</button></td></tr>`).join(""):"<tr><td colspan=4>अजून पोर्टल नाही</td></tr>")}
+let EDIT=null;
+function editGP(x){const d=store()[x];if(!d)return;EDIT=x;tab(1);
+ for(const k in d){const e=document.getElementById(k);if(e&&typeof d[k]!=="object")e.value=d[k]}
+ for(const k in LISTS){$("L_"+k).innerHTML="";((d.lists||{})[k]||[]).forEach(r=>addRow(k,r))}
+ document.querySelectorAll("#amenchk input").forEach(i=>i.checked=(d.amen||[]).includes(i.value));
+ document.querySelectorAll("#secs input").forEach(i=>i.checked=!d.secs||d.secs.includes(i.value));
+ $("tm").textContent=" ✎ संपादन: "+d.name+" (बदल करून पुन्हा पोर्टल बनवा दाबा)";window.scrollTo(0,0)}
 function del(x){const s=store();delete s[x];save(s);renderList()}
 function show(slugv){const d=store()[slugv];if(!d)return;location.hash="gp="+slugv;
  const has=x=>d.secs.includes(x);
