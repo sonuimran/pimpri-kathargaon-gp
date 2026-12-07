@@ -163,10 +163,10 @@ const v={name:"नमुना",taluka:"बुलढाणा",district:"बु�
 function make(){const name=$("name").value.trim().replace(/^ग्रामपंचायत\s+/,"");if(!name){alert("ग्रामपंचायतीचे नाव लिहा");return}
  const d={};["name","taluka","district","lgd","est","wards","shg","dps","dzp","sty","headline","tagline","abhupd","mapurl","upi","bstyle","fc_t","fc_u","own","oth","aw","awb","awg","taxd","nal","pp","mil","male","female","pop","area","hh","sarpanch","upsarpanch","gpo","members","staff","phone","email","addr","about","color"].forEach(k=>d[k]=$(k).value);
  d.lists=readLists();d.amen=[...document.querySelectorAll("#amenchk input:checked")].map(i=>i.value);d.secs=[...document.querySelectorAll("#secs input:checked")].map(i=>i.value);d.made=new Date().toISOString();
- const s=store();d.slug=EDIT||slug(name);if(EDIT&&s[EDIT]&&s[EDIT].made)d.made=s[EDIT].made;s[d.slug]=d;EDIT=null;save(s);
+ const s=store();d.slug=EDIT||slug(name);if(EDIT&&s[EDIT]&&s[EDIT].made)d.made=s[EDIT].made;s[d.slug]=d;EDIT=null;save(s);cloudPush(d.slug,d);
  $("tm").textContent=" ✔ तयार! ("+Math.max(1,Math.round((Date.now()-t0)/1000))+" सेकंदात)";
  $("gen").style.display="flex";setTimeout(()=>{$("gen").style.display="none";show(d.slug)},900)}
-function renderList(){const s=store(),k=Object.keys(s);$("list").innerHTML="<tr><th>GP</th><th>तालुका</th><th>लिंक</th><th></th></tr>"+(k.length?k.map(x=>`<tr><td>${esc(s[x].name)}</td><td>${esc(s[x].taluka)}</td><td>#gp=${esc(x)}</td><td><button class="btn" style="padding:6px 12px;font-size:14px" onclick="show('${x}')">उघडा</button> <button class="btn" style="padding:6px 12px;font-size:14px;background:#1565c0" onclick="editGP('${x}')">संपादन</button> <button class="btn alt" style="padding:6px 12px;font-size:14px" onclick="del('${x}')">काढा</button></td></tr>`).join(""):"<tr><td colspan=4>अजून पोर्टल नाही</td></tr>")}
+function renderList(){const s=store(),k=Object.keys(s);$("list").innerHTML="<tr><th>GP</th><th>तालुका</th><th>लिंक</th><th></th></tr>"+(k.length?k.map(x=>`<tr><td>${esc(s[x].name)}</td><td>${esc(s[x].taluka)}</td><td><a href="${location.href.split('#')[0]}#gp=${esc(x)}" target="_blank" style="word-break:break-all">#gp=${esc(x)}</a>${CLOUD[x]?" ☁":""}</td><td><button class="btn" style="padding:6px 12px;font-size:14px" onclick="show('${x}')">उघडा</button> <button class="btn" style="padding:6px 12px;font-size:14px;background:#1565c0" onclick="editGP('${x}')">संपादन</button> <button class="btn alt" style="padding:6px 12px;font-size:14px" onclick="del('${x}')">काढा</button></td></tr>`).join(""):"<tr><td colspan=4>अजून पोर्टल नाही</td></tr>")}
 let EDIT=null;
 function editGP(x){const d=store()[x];if(!d)return;EDIT=x;tab(1);
  for(const k in d){const e=document.getElementById(k);if(e&&typeof d[k]!=="object")e.value=d[k]}
@@ -174,7 +174,7 @@ function editGP(x){const d=store()[x];if(!d)return;EDIT=x;tab(1);
  document.querySelectorAll("#amenchk input").forEach(i=>i.checked=(d.amen||[]).includes(i.value));
  document.querySelectorAll("#secs input").forEach(i=>i.checked=!d.secs||d.secs.includes(i.value));
  $("tm").textContent=" ✎ संपादन: "+d.name+" (बदल करून पुन्हा पोर्टल बनवा दाबा)";window.scrollTo(0,0)}
-function del(x){const s=store();delete s[x];save(s);renderList()}
+function del(x){const s=store();delete s[x];save(s);renderList();cloudDel(x)}
 function show(slugv){const d=store()[slugv];if(!d)return;location.hash="gp="+slugv;
  const has=x=>d.secs.includes(x);
  const L=d.lists||{};const tbl=(hd,rows)=>`<div style="overflow:auto"><table style="background:#fff;border-radius:12px"><tr>${hd.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${hd.map((_,i)=>`<td>${esc(r[i])}</td>`).join("")}</tr>`).join("")}</table></div>`;
@@ -217,4 +217,14 @@ function show(slugv){const d=store()[slugv];if(!d)return;location.hash="gp="+slu
 function back(){$("portal").style.display="none";$("admin").style.display="";history.replaceState(null,"","#");tab(2)}
 (function init(){const s=store();{s["sample"]={name:"नमुना",slug:"sample",taluka:"बुलढाणा",district:"बुलढाणा",pop:"2500",hh:"540",area:"1200",sarpanch:"श्री. नमुना सरपंच",upsarpanch:"सौ. नमुना उपसरपंच",gpo:"श्री. नमुना GPO",members:"सदस्य १, सदस्य २, सदस्य ३",staff:"लिपिक, शिपाई",phone:"0000000000",email:"gp@example.com",addr:"ग्रामपंचायत कार्यालय",about:"हे नमुना पोर्टल आहे.",color:"#7a1f2b",secs:SECS.map(x=>x[0]),upi:"gp@upi",lists:{ward:[["१","श्री. सदस्य क","650"],["२","सौ. सदस्य ख","700"]],notice:[["०१-१२-२०२६","ग्रामसभा सूचना","१५ डिसेंबरला सकाळी ११ वा. ग्रामसभा"]],sabha:[["२६-११-२०२६","ग्रामसभा","पाणीपुरवठा योजनेस मंजुरी"]],scheme:[["घरकुल","12","सुरू"],["जल जीवन मिशन","100","पूर्ण"]],works:[["रस्ता काँक्रीटीकरण","450000","पूर्ण"]],dl:[["जन्म दाखला अर्ज","#"]],emer:[["ग्रामपंचायत कार्यालय","0000000000"]],award:[["नमुना पुरस्कार","२०२६"]]},fc_t:"500000",fc_u:"530000",own:"2000",oth:"5000",aw:"3",awb:"75",awg:"85",nal:"100",pp:"10000",taxd:"20000",mil:"500",amen:["पाणीपुरवठा","विद्युत पुरवठा","प्राथमिक शाळा","वाचनालय","घनकचरा व्यवस्थापन"]};s["sample"].sty="1";s["sample"].color="";s["sample"].headline="";const b=JSON.parse(JSON.stringify(s["sample"]));b.name="हरितपूर";b.slug="haritpur";b.sty="4";b.tagline="स्वच्छ · हरित · समृद्ध";b.sarpanch="श्री. नमुना सरपंच २";b.color="";s["haritpur"]=b;const c=JSON.parse(JSON.stringify(s["sample"]));c.name="सूर्योदयनगर";c.slug="suryodaynagar";c.sty="2";c.headline="आपले स्वागत आहे: सूर्योदयनगर";c.color="#0b5aa6";s["suryodaynagar"]=c;const e2=JSON.parse(JSON.stringify(s["sample"]));e2.name="राजापूर";e2.slug="rajapur";e2.color="";e2.sty="3";e2.abhupd="नमुना: या गावात अभियानाअंतर्गत वृक्षलागवड झाली (डेमो मजकूर).";s["rajapur"]=e2;save(s)}
  const m=location.hash.match(/gp=([^&]+)/);if(m)show(decodeURIComponent(m[1]))})();
+
+const API="https://script.google.com/macros/s/AKfycbw5_N1fkUAAgWmpmS2qGr0qksPC2_NABHFmZbDCr5B-9vyLGVzceUmNrZa4puGAWips/exec";
+const CLOUD={};const LOCALONLY=["sample","haritpur","suryodaynagar","rajapur"];
+function cloudMsg(t){const e=document.getElementById("tm");if(e)e.textContent=t}
+function cloudPush(slug,data){if(LOCALONLY.includes(slug))return;fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"save",slug:slug,data:data})}).then(()=>{CLOUD[slug]=1;cloudMsg(" ☁ क्लाउडवर सेव्ह झाले");renderList()}).catch(()=>cloudMsg(" ⚠ क्लाउड सेव्ह झाले नाही (फक्त या ब्राउझरमध्ये)"))}
+function cloudDel(slug){if(LOCALONLY.includes(slug))return;delete CLOUD[slug];fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"delete",slug:slug})}).catch(()=>{})}
+function cloudPull(){fetch(API).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const s=store();for(const k in j.data){s[k]=j.data[k];CLOUD[k]=1}
+ for(const k in CLOUD){if(!j.data[k])delete CLOUD[k]}
+ save(s);renderList();const m=location.hash.match(/gp=([^&]+)/);if(m&&$("portal").style.display!=="block")show(decodeURIComponent(m[1]))}).catch(()=>{})}
+cloudPull();
 </script></body></html>
