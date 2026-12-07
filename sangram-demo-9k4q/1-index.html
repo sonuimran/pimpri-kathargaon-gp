@@ -29,6 +29,48 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 .svc{border-top:4px solid var(--c)}
 .p-foot{background:#222;color:#ddd;text-align:center;padding:14px;margin-top:24px;font-size:13px}
 .back{position:fixed;right:12px;bottom:12px;background:#222;color:#fff;padding:10px 14px;border-radius:20px;cursor:pointer;z-index:9;font-size:13px}
+
+/* ===== per-GP styles + animations ===== */
+.st{font-family:var(--ff,inherit);background:var(--bg,#f4f1ea);min-height:100vh}
+.st .p-card{border-radius:var(--rad,14px);transition:transform .25s,box-shadow .25s}
+.st .p-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px #0002}
+.st .p-menu a{transition:background .2s,color .2s,transform .2s}.st .p-menu a:hover{transform:translateY(-1px)}
+.st .p-menu a.act{background:var(--c);color:#fff}
+.p-banner{position:relative;overflow:hidden}
+.p-banner h1,.p-banner p{position:relative;z-index:2}
+.p-banner h1{animation:hdrIn .9s both}.p-banner p{animation:hdrIn .9s .25s both}.p-banner .tag{animation:hdrIn .9s .45s both;font-style:italic;opacity:.95;margin-top:8px;position:relative;z-index:2}
+.p-banner:before,.p-banner:after{content:"";position:absolute;border-radius:50%;background:#fff2;animation:floaty 9s ease-in-out infinite}
+.p-banner:before{width:220px;height:220px;left:-60px;top:-80px}.p-banner:after{width:160px;height:160px;right:-40px;bottom:-70px;animation-delay:-4s}
+@keyframes hdrIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,18px)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.p-sec h2{position:relative;display:inline-block}
+.p-sec h2:after{content:"";position:absolute;left:10px;bottom:-4px;height:3px;width:0;background:var(--c2,var(--c));transition:width .8s .3s}
+.p-sec.in h2:after{width:70%}
+.av{transition:transform .4s}.p-card:hover .av{transform:rotate(360deg) scale(1.1)}
+.abh{background:linear-gradient(135deg,#fff8e6,#e8f5e9);border:2px dashed var(--c)}
+.abh .pt{display:inline-block;background:var(--c);color:#fff;border-radius:20px;padding:3px 12px;margin:3px;font-size:13px}
+/* style 1 परंपरा */
+.st1{--ff:"Noto Serif Devanagari","Tiro Devanagari Marathi",Georgia,serif;--bg:#f7f1e3;--rad:10px}.st1 .p-banner{border-bottom:6px double #f0c36d;padding:36px 12px}
+/* style 2 आधुनिक */
+.st2{--bg:#f3f6fb;--rad:22px}.st2 .p-banner{text-align:left;padding:34px 7%;background:#fff!important;color:var(--c);border-bottom:4px solid var(--c)}.st2 .p-banner:before,.st2 .p-banner:after{background:var(--c);opacity:.08}.st2 .p-menu{border-radius:0 0 22px 22px;margin:0 2%}.st2 .p-menu a{border-radius:20px}
+/* style 3 राजेशाही */
+.st3{--bg:#14213d;--rad:6px;--ff:"Noto Serif Devanagari",Georgia,serif}.st3 .p-banner{border-top:4px solid #d4af37;border-bottom:4px solid #d4af37;letter-spacing:1px}.st3 .p-sec h2{color:#f0d77a;border-color:#d4af37}.st3 .p-sec{color:#eee}.st3 .p-card{background:#fff;color:#222}.st3 .p-menu{background:#0d1626}.st3 .p-menu a{color:#f0d77a}.st3 .p-menu a{color:#f0d77a!important}.st3 .p-sec p,.st3 .p-sec div[style*="background:#fff"]{color:#222}.st3 .p-menu a.act{background:#d4af37;color:#14213d}
+/* style 4 हरित */
+.st4{--bg:#eef7ee;--rad:18px}.st4 .p-banner{clip-path:ellipse(75% 100% at 50% 0);padding:36px 12px 54px;margin-bottom:-18px}.st4 .p-menu{border-radius:30px;margin:0 3%}.st4 .p-menu a{border-radius:30px}
+/* style 5 सूर्योदय */
+.st5{--bg:#fff7ee;--rad:16px}.st5 .p-banner{background:linear-gradient(160deg,var(--c),#ffb347)!important;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);padding:38px 12px 58px;margin-bottom:-26px;background-size:200% 200%;animation:grad 8s ease infinite}
+@keyframes grad{0%,100%{background-position:0 0}50%{background-position:100% 100%}}
+/* style 6 सागर */
+.st6{--bg:linear-gradient(180deg,#e6f6fb,#f6fcff);--rad:20px}.st6 .p-card{background:#ffffffcc;backdrop-filter:blur(6px);border:1px solid #fff}.st6 .p-banner{background:linear-gradient(120deg,var(--c),#2bb3c0)!important;border-radius:0 0 40px 40px}
+.st6 .p-menu{background:#ffffffcc;backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.p-banner:before,.p-banner:after,.p-banner h1,.p-banner p,.p-banner .tag{animation:none}}
+/* admin animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{animation:fadeUp .5s both}.card:nth-of-type(2){animation-delay:.05s}.card:nth-of-type(3){animation-delay:.1s}.card:nth-of-type(4){animation-delay:.15s}
+#v1,#v2{animation:fadeUp .4s both}.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0003}
+#gen{display:none;position:fixed;inset:0;background:#000a;z-index:50;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-direction:column;gap:14px}
+#gen .sp{width:46px;height:46px;border:5px solid #fff4;border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 </style></head><body>
 <div id="admin">
 <div class="top"></div>
@@ -64,15 +106,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 </div>
 <div class="card"><h3>५. अधिक माहिती (ज्यांची उपलब्ध असेल तेवढीच भरा)</h3><div id="lists"></div>
 <div class="grid" style="margin-top:10px"><div><label>Google Maps embed लिंक (नकाशा)</label><input id="mapurl" placeholder="https://www.google.com/maps/embed?pb=..."></div><div><label>UPI आयडी (कर भरणा)</label><input id="upi" placeholder="gp@upi"></div></div></div>
-<div class="card"><h3>६. थीम</h3><div class="grid"><div><label>थीम रंग</label><select id="color"></select></div><div><label>बॅनर शैली</label><select id="bstyle"><option value="solid">साधा रंग</option><option value="grad">ग्रेडियंट</option><option value="tri">तिरंगा पट्टी</option></select></div></div></div>
+<div class="card"><h3>५ब. मुख्यमंत्री समृद्ध पंचायतराज अभियान: या GP चे स्थानिक अपडेट</h3><label>(सर्व GP मध्ये अभियानाची सामान्य माहिती आपोआप येते. येथे फक्त या गावाची माहिती लिहा)</label><textarea id="abhupd"></textarea></div>
+<div class="card"><h3>६. शैली व थीम</h3><div class="grid"><div><label>शैली (प्रत्येक GP साठी वेगळी)</label><select id="sty"><option value="0">आपोआप (GP नुसार वेगळी)</option><option value="1">१ परंपरा</option><option value="2">२ आधुनिक</option><option value="3">३ राजेशाही</option><option value="4">४ हरित</option><option value="5">५ सूर्योदय</option><option value="6">६ सागर</option></select></div><div><label>थीम रंग</label><select id="color"></select></div><div><label>मुख्य शीर्षक (रिकामे ठेवल्यास शैलीनुसार)</label><input id="headline" placeholder="उदा. स्वागत आहे, आपल्या गावात"></div><div><label>घोषवाक्य</label><input id="tagline" placeholder="उदा. सेवा · पारदर्शकता · विकास"></div><div><label>बॅनर शैली</label><select id="bstyle"><option value="solid">साधा रंग</option><option value="grad">ग्रेडियंट</option><option value="tri">तिरंगा पट्टी</option></select></div></div></div>
 <button class="btn" onclick="make()">⚡ पोर्टल बनवा</button> <button class="btn alt" onclick="fillSample()">नमुना माहिती भरा</button>
 <span class="timer" id="tm"></span>
 </div>
 <div id="v2" style="display:none"><div class="card"><table id="list"></table></div></div>
 </div></div>
-<div id="portal"></div>
+<div id="gen"><div class="sp"></div><div id="gentxt">पोर्टल तयार होत आहे…</div></div><div id="portal"></div>
 <script>
-const SECS=[["intro","परिचय"],["notice","सूचना"],["people","पदाधिकारी"],["staff","कर्मचारी"],["wards","वार्ड माहिती"],["sabha","ग्रामसभा"],["services","नागरिक सेवा"],["schemes","योजना"],["works","विकास कामे"],["finance","आर्थिक माहिती"],["anganwadi","अंगणवाडी"],["water","पाणीपुरवठा"],["amen","सुविधा"],["tax","कर भरणा"],["dl","डाउनलोड्स"],["award","पुरस्कार"],["gallery","छायाचित्र दालन"],["grievance","तक्रार नोंद"],["emer","आपत्कालीन संपर्क"],["map","नकाशा"],["contact","संपर्क"]];
+const SECS=[["intro","परिचय"],["abh","समृद्ध पंचायतराज अभियान"],["notice","सूचना"],["people","पदाधिकारी"],["staff","कर्मचारी"],["wards","वार्ड माहिती"],["sabha","ग्रामसभा"],["services","नागरिक सेवा"],["schemes","योजना"],["works","विकास कामे"],["finance","आर्थिक माहिती"],["anganwadi","अंगणवाडी"],["water","पाणीपुरवठा"],["amen","सुविधा"],["tax","कर भरणा"],["dl","डाउनलोड्स"],["award","पुरस्कार"],["gallery","छायाचित्र दालन"],["grievance","तक्रार नोंद"],["emer","आपत्कालीन संपर्क"],["map","नकाशा"],["contact","संपर्क"]];
 const $=id=>document.getElementById(id);
 const AMEN=["पाणीपुरवठा","विद्युत पुरवठा","आरोग्य सुविधा केंद्र","पशुवैद्यकीय सुविधा","रस्ते व गटारे","शौचालय सुविधा","प्राथमिक शाळा","माध्यमिक शाळा","पोस्ट ऑफिस","बँक सुविधा","आठवडी बाजार","पोलीस चौकी","वाचनालय","पेट्रोल पंप","दूरध्वनी सुविधा","दूध संकलन केंद्र","औद्योगिक क्षेत्र","खाजगी वैद्यकीय सुविधा","घनकचरा व्यवस्थापन","पाणीपुरवठा योजना","धरण","नदी प्रवाह"];
 
@@ -87,28 +130,42 @@ const ROSTER={"Buldana":[["Ajispur","172495","1281"],["Ambhoda","172496","2950"]
 function initRoster(){const t=$("tsel");Object.keys(ROSTER).sort().forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k+" ("+ROSTER[k].length+")";t.appendChild(o)})}
 function pickT(){const k=$("tsel").value,g=$("gsel");g.innerHTML='<option value="">-- निवडा --</option>';$("taluka").value=k;if(!k)return;ROSTER[k].slice().sort((a,b)=>a[0].localeCompare(b[0])).forEach((x,i)=>{const o=document.createElement("option");o.value=x[1];o.textContent=x[0]+" ("+x[1]+")";g.appendChild(o)})}
 function pickG(){const k=$("tsel").value,l=$("gsel").value;const x=(ROSTER[k]||[]).find(y=>y[1]==l);if(!x)return;$("lgd").value=x[1];$("name").value=x[0];$("pop").value=x[2]}
+[["Buldana","Sakhli Bk","172546"],["Jalgaonjamod","Borala Kd","172714"],["Lonar","Pimpalner","172886"],["Sangrampur","Paturda Bk","173202"]].forEach(x=>ROSTER[x[0]].push([x[1],x[2],""]));
 initRoster();
 
 const LISTS={ward:["वार्ड क्र.","सदस्य","लोकसंख्या"],notice:["तारीख","विषय","तपशील"],sabha:["तारीख","प्रकार","विषय / ठराव"],scheme:["योजना","लाभार्थी संख्या","स्थिती"],works:["काम","रक्कम (रु.)","स्थिती"],dl:["नाव","लिंक (URL)"],emer:["नाव / कार्यालय","फोन"],award:["पुरस्कार","वर्ष"]};
 const LT={ward:"वार्डनिहाय माहिती",notice:"सूचना / जाहीर प्रकटन",sabha:"ग्रामसभा / मासिक सभा",scheme:"राबवलेल्या योजना",works:"विकास कामे",dl:"डाउनलोड्स (अर्ज / नमुने)",emer:"आपत्कालीन संपर्क",award:"पुरस्कार व यश"};
 const COLORS=[["#7a1f2b","मरून"],["#0b5aa6","निळा"],["#138808","हिरवा"],["#c25b00","केशरी"],["#5b2a86","जांभळा"],["#00796b","टील"],["#37474f","स्लेट"],["#ad1457","गुलाबी"]];
-$("color").innerHTML=COLORS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+$("color").innerHTML='<option value="">शैलीप्रमाणे</option>'+COLORS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
 $("lists").innerHTML=Object.keys(LISTS).map(k=>`<div style="margin-bottom:12px"><b>${LT[k]}</b> <button type="button" class="btn alt" style="padding:3px 12px;font-size:13px" onclick="addRow('${k}')">+ ओळ</button><div id="L_${k}"></div></div>`).join("");
 function addRow(k,vals){const c=LISTS[k],div=document.createElement("div");div.className="grid";div.style.marginTop="6px";div.innerHTML=c.map((h,i)=>`<input placeholder="${h}" value="${esc((vals||[])[i]||"")}">`).join("")+'<button type="button" onclick="this.parentNode.remove()" style="width:40px">✕</button>';$("L_"+k).appendChild(div)}
 function readLists(){const o={};for(const k in LISTS)o[k]=[...document.querySelectorAll("#L_"+k+" .grid")].map(g=>[...g.querySelectorAll("input")].map(i=>i.value.trim())).filter(r=>r.some(Boolean));return o}
 const qr=(data,sz)=>"https://api.qrserver.com/v1/create-qr-code/?size="+sz+"x"+sz+"&data="+encodeURIComponent(data);
 function sendG(sl){const t=$("gtext").value.trim();if(!t)return;const g=JSON.parse(localStorage.getItem("sangramG")||"[]");g.push({gp:sl,n:$("gname").value,t:t,at:new Date().toISOString()});localStorage.setItem("sangramG",JSON.stringify(g));$("gtext").value="";$("gmsg").textContent=" ✔ नोंद झाली (डेमो)"}
+
+const STY={1:{c:"#7a1f2b",c2:"#d4a017",hd:n=>"ग्रामपंचायत "+n,tg:"सेवा · पारदर्शकता · विकास"},2:{c:"#0b5aa6",c2:"#00b0ff",hd:n=>n+" ग्रामपंचायत · आपले गाव",tg:"आपले गाव, आपली ग्रामपंचायत"},3:{c:"#14213d",c2:"#d4af37",hd:n=>"॥ ग्रामपंचायत "+n+" ॥",tg:"परंपरा आणि प्रगतीचा संगम"},4:{c:"#1b7a3a",c2:"#8bc34a",hd:n=>n+" : हरित गाव",tg:"स्वच्छ · हरित · समृद्ध"},5:{c:"#d35400",c2:"#ffb300",hd:n=>"स्वागत आहे, "+n,tg:"नव्या दिवसाची नवी सुरुवात"},6:{c:"#006d77",c2:"#2bb3c0",hd:n=>"ग्रामपंचायत "+n+" | डिजिटल गाव",tg:"डिजिटल सेवा, सर्वांसाठी"}};
+function styOf(d){let n=+d.sty||0;if(!n){let x=0;for(const ch of (d.lgd||d.slug||d.name||"x"))x=(x*31+ch.charCodeAt(0))%997;n=1+x%6}return n}
+const ABH=["मुख्यमंत्री समृद्ध पंचायतराज अभियान हे राज्यातील ग्रामपंचायतींच्या कामकाजाचे मूल्यमापन करणारे अभियान आहे.","ग्रामपंचायतीने शासन निर्णयातील मुद्द्यांनुसार केलेल्या कामाचे गुण दिले जातात (सुधारित प्रश्नावली, एकूण १०० गुण).","ग्रामपंचायतीची माहिती नियमित भरली जाते आणि तालुका व जिल्हा स्तरावर तपासली जाते.","अधिकृत माहिती, शासन निर्णय आणि निकाल पंचायत राज विभागाच्या अधिकृत स्रोतांतून पाहावेत."];
+const PAL=["#c62828","#1565c0","#2e7d32","#ef6c00","#6a1b9a","#00838f","#ad1457","#4e342e","#558b2f","#283593"];
+function secColors(root,seed){let off=0;for(const ch of seed)off=(off*17+ch.charCodeAt(0))%PAL.length;const secs=[...root.querySelectorAll(".p-sec[id]")];secs.forEach((sec,i)=>{const c=PAL[(off+i*3)%PAL.length];sec.style.setProperty("--c",c);const a=root.querySelector('.p-menu a[href="#'+sec.id+'"]');if(a){a.style.color=c;a.style.setProperty("--c",c)}})}
+function reveal(root){const els=root.querySelectorAll(".p-sec,.p-card,.p-foot");els.forEach((e,i)=>{e.classList.add("rv");});
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const e=en.target;e.style.transitionDelay=(e.classList.contains("p-card")?Math.min([...e.parentNode.children].indexOf(e),8)*60:0)+"ms";e.classList.add("in");io.unobserve(e);if(e.querySelector&&e.classList.contains("stat"))countUp(e)}}),{threshold:.08});
+ els.forEach(e=>io.observe(e));
+ root.querySelectorAll(".stat b").forEach(b=>{b.dataset.v=b.textContent});
+ const links=[...root.querySelectorAll(".p-menu a")];const secs=links.map(a=>root.querySelector("#"+a.getAttribute("href").slice(1))).filter(Boolean);
+ window.onscroll=()=>{let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle("act",a.getAttribute("href")=="#"+cur))}}
+function countUp(card){const b=card.querySelector("b");const raw=b.dataset.v||"";const m=raw.match(/[\\d,]+/);if(!m)return;const num=+m[0].replace(/,/g,"");if(!num||num>1e9)return;const pre=raw.slice(0,m.index),suf=raw.slice(m.index+m[0].length);const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900),v=Math.round(num*(1-Math.pow(1-p,3)));b.textContent=pre+(m[0].includes(",")?v.toLocaleString("en-IN"):v)+suf;if(p<1)requestAnimationFrame(f);else b.textContent=raw})(t0)}
 let t0=Date.now();
 function tab(n){$("v1").style.display=n==1?"":"none";$("v2").style.display=n==2?"":"none";$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";if(n==2)renderList()}
 function fillSample(){for(const k in LISTS)$("L_"+k).innerHTML="";
  [["१","श्री. सदस्य क","650"],["२","सौ. सदस्य ख","700"]].forEach(r=>addRow("ward",r));addRow("notice",["०१-१२-२०२६","ग्रामसभा सूचना","१५ डिसेंबरला सकाळी ११ वा. ग्रामसभा"]);addRow("sabha",["२६-११-२०२६","ग्रामसभा","पाणीपुरवठा योजनेस मंजुरी"]);[["घरकुल","12","सुरू"],["जल जीवन मिशन","100","पूर्ण"]].forEach(r=>addRow("scheme",r));addRow("works",["रस्ता काँक्रीटीकरण","450000","पूर्ण"]);addRow("dl",["जन्म दाखला अर्ज","#"]);[["ग्रामपंचायत कार्यालय","0000000000"],["आरोग्य केंद्र","0000000001"]].forEach(r=>addRow("emer",r));addRow("award",["नमुना पुरस्कार","२०२६"]);$("upi").value="gp@upi";
 const v={name:"नमुना",taluka:"बुलढाणा",district:"बुलढाणा",pop:2500,area:"1200",hh:540,sarpanch:"श्री. नमुना सरपंच",upsarpanch:"सौ. नमुना उपसरपंच",gpo:"श्री. नमुना GPO",members:"सदस्य १, सदस्य २, सदस्य ३, सदस्य ४",staff:"लिपिक, ऑपरेटर, शिपाई",phone:"0000000000",email:"gp@example.com",addr:"ग्रामपंचायत कार्यालय",about:"हे गाव शेती व पशुपालनासाठी ओळखले जाते. ग्रामपंचायत सर्व नागरिक सेवा ऑनलाइन देते."};for(const k in v)$(k).value=v[k]}
 function make(){const name=$("name").value.trim().replace(/^ग्रामपंचायत\s+/,"");if(!name){alert("ग्रामपंचायतीचे नाव लिहा");return}
- const d={};["name","taluka","district","lgd","est","wards","shg","dps","dzp","mapurl","upi","bstyle","fc_t","fc_u","own","oth","aw","awb","awg","taxd","nal","pp","mil","male","female","pop","area","hh","sarpanch","upsarpanch","gpo","members","staff","phone","email","addr","about","color"].forEach(k=>d[k]=$(k).value);
+ const d={};["name","taluka","district","lgd","est","wards","shg","dps","dzp","sty","headline","tagline","abhupd","mapurl","upi","bstyle","fc_t","fc_u","own","oth","aw","awb","awg","taxd","nal","pp","mil","male","female","pop","area","hh","sarpanch","upsarpanch","gpo","members","staff","phone","email","addr","about","color"].forEach(k=>d[k]=$(k).value);
  d.lists=readLists();d.amen=[...document.querySelectorAll("#amenchk input:checked")].map(i=>i.value);d.secs=[...document.querySelectorAll("#secs input:checked")].map(i=>i.value);d.made=new Date().toISOString();
  const s=store();d.slug=slug(name);s[d.slug]=d;save(s);
  $("tm").textContent=" ✔ तयार! ("+Math.max(1,Math.round((Date.now()-t0)/1000))+" सेकंदात)";
- show(d.slug)}
+ $("gen").style.display="flex";setTimeout(()=>{$("gen").style.display="none";show(d.slug)},900)}
 function renderList(){const s=store(),k=Object.keys(s);$("list").innerHTML="<tr><th>GP</th><th>तालुका</th><th>लिंक</th><th></th></tr>"+(k.length?k.map(x=>`<tr><td>${esc(s[x].name)}</td><td>${esc(s[x].taluka)}</td><td>#gp=${esc(x)}</td><td><button class="btn" style="padding:6px 12px;font-size:14px" onclick="show('${x}')">उघडा</button> <button class="btn alt" style="padding:6px 12px;font-size:14px" onclick="del('${x}')">काढा</button></td></tr>`).join(""):"<tr><td colspan=4>अजून पोर्टल नाही</td></tr>")}
 function del(x){const s=store();delete s[x];save(s);renderList()}
 function show(slugv){const d=store()[slugv];if(!d)return;location.hash="gp="+slugv;
@@ -120,9 +177,11 @@ function show(slugv){const d=store()[slugv];if(!d)return;location.hash="gp="+slu
  const mem=split(d.members),stf=split(d.staff);
  const card=(r,n)=>`<div class="p-card"><div class="av">${esc((n||"?").replace(/^(श्री\.?|सौ\.?)\s*/,"").charAt(0))}</div><b>${esc(n)}</b><div style="color:#666;font-size:13px">${esc(r)}</div></div>`;
  const stat=(l,v)=>v?`<div class="p-card stat"><b>${esc(v)}</b>${l}</div>`:"";
- let h=`<div style="--c:${d.color}"><div class="top" style="height:${d.bstyle=="tri"?"14px":"6px"}"></div><div class="p-banner" style="${d.bstyle=="grad"?"background:linear-gradient(120deg,"+d.color+",#222)":""}"><h1>ग्रामपंचायत ${esc(d.name)}</h1><p>${[d.taluka&&"ता. "+esc(d.taluka),d.district&&"जि. "+esc(d.district)].filter(Boolean).join(", ")}</p></div><nav class="p-menu">${menu}</nav>`;
+ const sn=styOf(d),SP=STY[sn],col=d.color||SP.c;const ttl=d.headline||SP.hd(esc(d.name)),tg=d.tagline||SP.tg;
+ let h=`<div class="st st${sn}" style="--c:${col};--c2:${SP.c2}"><div class="top" style="height:${d.bstyle=="tri"?"14px":"6px"}"></div><div class="p-banner" style="background:${d.bstyle=="grad"?"linear-gradient(120deg,"+col+",#222)":col}"><h1>${ttl}</h1><p>${[d.taluka&&"ता. "+esc(d.taluka),d.district&&"जि. "+esc(d.district)].filter(Boolean).join(", ")}</p><div class="tag">${esc(tg)}</div></div><nav class="p-menu">${menu}</nav>`;
  h+=`<div class="p-sec"><div class="p-cards">${stat("लोकसंख्या",d.pop)}${stat("वार्ड",d.wards||(L.ward||[]).length||"")}${stat("सूचना",(L.notice||[]).length||"")}${stat("विकास कामे",(L.works||[]).length||"")}${stat("योजना",(L.scheme||[]).length||"")}</div></div>`;
  if(has2("notice"))h+=`<section class="p-sec" id="notice"><h2>सूचना</h2>${L.notice.map(r=>`<div class="p-card" style="text-align:left;margin-bottom:8px;border-left:5px solid var(--c)"><small>${esc(r[0])}</small><br><b>${esc(r[1])}</b><br>${esc(r[2])}</div>`).join("")}</section>`;
+ if(has("abh"))h+=`<section class="p-sec" id="abh"><h2>मुख्यमंत्री समृद्ध पंचायतराज अभियान</h2><div class="p-card abh" style="text-align:left">${ABH.map(x=>"<div style='margin:6px 0'>• "+x+"</div>").join("")}${d.abhupd?`<hr><b>ग्रामपंचायत ${esc(d.name)} चे अपडेट:</b><br>${esc(d.abhupd)}`:`<hr><small>या ग्रामपंचायतीचे स्थानिक अपडेट लवकरच येथे दिसतील.</small>`}</div></section>`;
  if(has("intro")&&(d.about||d.pop||d.lgd))h+=`<section class="p-sec" id="intro"><h2>परिचय</h2><div class="p-cards">${stat("लोकसंख्या",d.pop)}${stat("कुटुंबे",d.hh)}${stat("क्षेत्रफळ (हे.)",d.area)}${stat("वार्ड",d.wards)}${stat("बचत गट",d.shg)}${stat("पुरुष",d.male)}${stat("स्त्री",d.female)}${stat("LGD कोड",d.lgd)}</div>${d.about?`<p style="background:#fff;padding:14px;border-radius:12px">${esc(d.about)}</p>`:""}</section>`;
  if(has("people")&&(ppl.length||mem.length))h+=`<section class="p-sec" id="people"><h2>पदाधिकारी</h2><div class="p-cards">${ppl.map(x=>card(x[0],x[1])).join("")}${mem.map(m=>card("सदस्य",m)).join("")}</div></section>`;
  if(has("staff")&&stf.length)h+=`<section class="p-sec" id="staff"><h2>कर्मचारी</h2><div class="p-cards">${stf.map(m=>card("कर्मचारी",m)).join("")}</div></section>`;
@@ -147,8 +206,8 @@ function show(slugv){const d=store()[slugv];if(!d)return;location.hash="gp="+slu
  if(has("gallery"))h+=`<section class="p-sec" id="gallery"><h2>छायाचित्र दालन</h2><div class="p-cards">${[1,2,3,4].map(i=>`<div class="p-card" style="height:110px;background:linear-gradient(135deg,${d.color}33,#fff)">फोटो ${i}</div>`).join("")}</div></section>`;
  if(has("contact"))h+=`<section class="p-sec" id="contact"><h2>संपर्क</h2><div class="p-card" style="text-align:left">${d.addr?"📍 "+esc(d.addr)+"<br>":""}${d.phone?"📞 "+esc(d.phone)+"<br>":""}${d.email?"✉ "+esc(d.email):""}</div></section>`;
  h+=`<div class="p-foot"><img alt="QR" width="90" height="90" style="background:#fff;padding:4px;border-radius:6px" src="${qr(location.href.split("#")[0]+"#gp="+d.slug,90)}"><br>पोर्टलची लिंक QR ने शेअर करा<br>© ग्रामपंचायत ${esc(d.name)} · संग्राम द्वारे विकसित · Developed by Sonu Imran</div></div><div class="back" onclick="back()">← Admin कडे</div>`;
- $("portal").innerHTML=h;$("portal").style.display="block";$("admin").style.display="none";scrollTo(0,0)}
+ $("portal").innerHTML=h;$("portal").style.display="block";$("admin").style.display="none";scrollTo(0,0);secColors($("portal"),(store()[(location.hash.match(/gp=([^&]+)/)||[])[1]]||{}).slug||"x");reveal($("portal"))}
 function back(){$("portal").style.display="none";$("admin").style.display="";history.replaceState(null,"","#");tab(2)}
-(function init(){const s=store();{s["sample"]={name:"नमुना",slug:"sample",taluka:"बुलढाणा",district:"बुलढाणा",pop:"2500",hh:"540",area:"1200",sarpanch:"श्री. नमुना सरपंच",upsarpanch:"सौ. नमुना उपसरपंच",gpo:"श्री. नमुना GPO",members:"सदस्य १, सदस्य २, सदस्य ३",staff:"लिपिक, शिपाई",phone:"0000000000",email:"gp@example.com",addr:"ग्रामपंचायत कार्यालय",about:"हे नमुना पोर्टल आहे.",color:"#7a1f2b",secs:SECS.map(x=>x[0]),upi:"gp@upi",lists:{ward:[["१","श्री. सदस्य क","650"],["२","सौ. सदस्य ख","700"]],notice:[["०१-१२-२०२६","ग्रामसभा सूचना","१५ डिसेंबरला सकाळी ११ वा. ग्रामसभा"]],sabha:[["२६-११-२०२६","ग्रामसभा","पाणीपुरवठा योजनेस मंजुरी"]],scheme:[["घरकुल","12","सुरू"],["जल जीवन मिशन","100","पूर्ण"]],works:[["रस्ता काँक्रीटीकरण","450000","पूर्ण"]],dl:[["जन्म दाखला अर्ज","#"]],emer:[["ग्रामपंचायत कार्यालय","0000000000"]],award:[["नमुना पुरस्कार","२०२६"]]},fc_t:"500000",fc_u:"530000",own:"2000",oth:"5000",aw:"3",awb:"75",awg:"85",nal:"100",pp:"10000",taxd:"20000",mil:"500",amen:["पाणीपुरवठा","विद्युत पुरवठा","प्राथमिक शाळा","वाचनालय","घनकचरा व्यवस्थापन"]};save(s)}
+(function init(){const s=store();{s["sample"]={name:"नमुना",slug:"sample",taluka:"बुलढाणा",district:"बुलढाणा",pop:"2500",hh:"540",area:"1200",sarpanch:"श्री. नमुना सरपंच",upsarpanch:"सौ. नमुना उपसरपंच",gpo:"श्री. नमुना GPO",members:"सदस्य १, सदस्य २, सदस्य ३",staff:"लिपिक, शिपाई",phone:"0000000000",email:"gp@example.com",addr:"ग्रामपंचायत कार्यालय",about:"हे नमुना पोर्टल आहे.",color:"#7a1f2b",secs:SECS.map(x=>x[0]),upi:"gp@upi",lists:{ward:[["१","श्री. सदस्य क","650"],["२","सौ. सदस्य ख","700"]],notice:[["०१-१२-२०२६","ग्रामसभा सूचना","१५ डिसेंबरला सकाळी ११ वा. ग्रामसभा"]],sabha:[["२६-११-२०२६","ग्रामसभा","पाणीपुरवठा योजनेस मंजुरी"]],scheme:[["घरकुल","12","सुरू"],["जल जीवन मिशन","100","पूर्ण"]],works:[["रस्ता काँक्रीटीकरण","450000","पूर्ण"]],dl:[["जन्म दाखला अर्ज","#"]],emer:[["ग्रामपंचायत कार्यालय","0000000000"]],award:[["नमुना पुरस्कार","२०२६"]]},fc_t:"500000",fc_u:"530000",own:"2000",oth:"5000",aw:"3",awb:"75",awg:"85",nal:"100",pp:"10000",taxd:"20000",mil:"500",amen:["पाणीपुरवठा","विद्युत पुरवठा","प्राथमिक शाळा","वाचनालय","घनकचरा व्यवस्थापन"]};s["sample"].sty="1";s["sample"].color="";s["sample"].headline="";const b=JSON.parse(JSON.stringify(s["sample"]));b.name="हरितपूर";b.slug="haritpur";b.sty="4";b.tagline="स्वच्छ · हरित · समृद्ध";b.sarpanch="श्री. नमुना सरपंच २";b.color="";s["haritpur"]=b;const c=JSON.parse(JSON.stringify(s["sample"]));c.name="सूर्योदयनगर";c.slug="suryodaynagar";c.sty="2";c.headline="आपले स्वागत आहे: सूर्योदयनगर";c.color="#0b5aa6";s["suryodaynagar"]=c;const e2=JSON.parse(JSON.stringify(s["sample"]));e2.name="राजापूर";e2.slug="rajapur";e2.color="";e2.sty="3";e2.abhupd="नमुना: या गावात अभियानाअंतर्गत वृक्षलागवड झाली (डेमो मजकूर).";s["rajapur"]=e2;save(s)}
  const m=location.hash.match(/gp=([^&]+)/);if(m)show(decodeURIComponent(m[1]))})();
 </script></body></html>
